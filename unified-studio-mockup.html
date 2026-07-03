@@ -3,169 +3,201 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gemmy Studio Video Workspace Mockup</title>
+  <title>Gemmy Studio — Video Workspace</title>
   <style>
+    /* ================= Design tokens ================= */
     :root {
       color-scheme: dark;
-      --bg: #07090d;
-      --panel: #10141b;
-      --panel-2: #151a22;
-      --panel-3: #1b222c;
-      --line: #2e3948;
-      --line-soft: #222b37;
-      --text: #eef5f7;
-      --muted: #a7b2bf;
-      --faint: #687483;
-      --green: #26d493;
-      --teal: #23c7bc;
-      --blue: #5f93ff;
-      --amber: #f3bd4f;
-      --rose: #ee708e;
-      --violet: #a879ff;
-      --ink: #05070b;
-      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+      --bg: #05070c;
+      --bg-2: #080b12;
+      --panel: #0c1019;
+      --panel-2: #10151f;
+      --panel-3: #141a26;
+      --line: #1d2534;
+      --line-strong: #2a3446;
+      --text: #e9eff7;
+      --muted: #9aa6b8;
+      --faint: #5d6b80;
+      --green: #2de29b;
+      --teal: #2bc8c0;
+      --blue: #639aff;
+      --amber: #f5c04e;
+      --rose: #f2748f;
+      --violet: #a985ff;
+      --ink: #04100c;
+      --r-s: 6px;
+      --r-m: 10px;
+      --r-l: 14px;
+      --shadow-pop: 0 18px 50px rgba(0, 0, 0, 0.55);
+      --font-ui: Inter, "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+      font-family: var(--font-ui);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html,
-    body {
+    [hidden] { display: none !important; }
+
+    html, body {
       width: 100%;
       min-height: 100%;
       margin: 0;
       overflow-x: hidden;
       background:
-        linear-gradient(110deg, rgba(38, 212, 147, 0.075), transparent 28%),
-        linear-gradient(155deg, transparent 42%, rgba(238, 112, 142, 0.075)),
+        radial-gradient(1200px 500px at 12% -6%, rgba(45, 226, 155, 0.05), transparent 60%),
+        radial-gradient(1100px 520px at 96% 108%, rgba(242, 116, 143, 0.05), transparent 62%),
         var(--bg);
       color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
     }
 
-    button,
-    input,
-    textarea,
-    select {
-      font: inherit;
-    }
+    ::selection { background: rgba(45, 226, 155, 0.28); }
+
+    button, input, textarea, select { font: inherit; color: var(--text); }
 
     button {
-      min-height: 32px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
-      background: #171d25;
-      color: var(--text);
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-s);
+      background: var(--panel-3);
       cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
     }
 
-    button:hover,
-    .scene-card.active,
-    .layer-row.active,
-    .tool-card.active,
-    .timeline-block.active {
-      border-color: var(--active, var(--green));
-      background: color-mix(in srgb, var(--active, var(--green)) 12%, #0c1118);
+    button:hover { border-color: var(--active, var(--green)); }
+    button:active { transform: translateY(1px); }
+
+    :focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
+      border-radius: var(--r-s);
     }
 
-    input,
-    textarea,
-    select {
+    input, textarea, select {
       width: 100%;
-      border: 1px solid var(--line);
-      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-s);
       background: #070a10;
-      color: var(--text);
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    textarea {
-      min-height: 58px;
-      resize: vertical;
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(45, 226, 155, 0.12);
     }
 
-    .mono {
-      font-family: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
-      letter-spacing: 0;
+    textarea { min-height: 56px; padding: 8px; resize: vertical; }
+
+    .mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+    .label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
     }
 
+    .tiny { color: var(--muted); font-size: 11px; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 22px;
+      padding: 0 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(8, 12, 19, 0.85);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.green  { border-color: rgba(45, 226, 155, 0.45); color: #a5f6d3; }
+    .pill.amber  { border-color: rgba(245, 192, 78, 0.5);  color: #ffdd91; }
+    .pill.violet { border-color: rgba(169, 133, 255, 0.5); color: #ddccff; }
+    .pill.rose   { border-color: rgba(242, 116, 143, 0.5); color: #ffc0cf; }
+    .pill.blue   { border-color: rgba(99, 154, 255, 0.5);  color: #bdd4ff; }
+    .pill.teal   { border-color: rgba(43, 200, 192, 0.5);  color: #a9ece8; }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--active, var(--green));
+      box-shadow: 0 0 10px var(--active, var(--green));
+      flex: none;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 18px;
+      padding: 2px 5px;
+      border: 1px solid var(--line-strong);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--panel-3);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-align: center;
+    }
+
+    /* ================= App shell ================= */
     .app {
       min-height: 100vh;
       display: grid;
-      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-rows: auto minmax(0, 1fr) auto auto;
     }
 
     .topbar {
       display: grid;
-      grid-template-columns: auto minmax(260px, 1fr) auto;
+      grid-template-columns: auto minmax(240px, 1fr) auto;
       gap: 14px;
       align-items: center;
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--line-soft);
-      background: rgba(14, 18, 24, 0.97);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 12, 18, 0.96);
+      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
-      z-index: 8;
+      z-index: 30;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 
     .mark {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       display: grid;
       place-items: center;
-      border-radius: 8px;
-      background: #165af2;
+      border-radius: 9px;
+      background: linear-gradient(140deg, #17d391, #0e7fe8);
+      color: #04120b;
       font-weight: 900;
+      font-size: 15px;
+      box-shadow: 0 4px 18px rgba(23, 211, 145, 0.3);
     }
 
-    strong,
-    b {
-      font-weight: 850;
-    }
-
-    .brand strong,
-    .panel-title strong,
-    .scene-card strong,
-    .asset strong,
-    .layer-row strong,
-    .tool-card strong,
-    .agent-cell strong,
-    .track-label strong {
-      display: block;
-      font-size: 13px;
-    }
-
-    .brand span,
-    .panel-title span,
-    .scene-card span,
-    .asset span,
-    .layer-row span,
-    .tool-card span,
-    .agent-cell span,
-    .track-label span,
-    .tiny {
-      color: var(--muted);
-      font-size: 11px;
-    }
+    .brand strong { display: block; font-size: 13px; font-weight: 850; letter-spacing: 0.01em; }
+    .brand .label { display: block; margin-top: 1px; }
 
     .brief-bar {
-      height: 42px;
+      height: 40px;
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
       gap: 10px;
-      min-width: 0;
-      padding: 0 11px;
-      border: 1px solid #344154;
-      border-radius: 8px;
-      background: #080c13;
+      padding: 0 6px 0 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-m);
+      background: #070b12;
     }
 
     .brief-bar input {
@@ -173,1074 +205,1879 @@
       padding: 0;
       border: 0;
       background: transparent;
+      box-shadow: none;
+      font-weight: 650;
     }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 8px;
-      min-width: 0;
+    .actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+
+    .btn-quiet { background: transparent; border-color: var(--line); color: var(--muted); }
+    .btn-quiet:hover { color: var(--text); }
+
+    .btn-toggle[aria-pressed="true"] {
+      border-color: rgba(169, 133, 255, 0.65);
+      background: rgba(169, 133, 255, 0.14);
+      color: #ddccff;
     }
 
     .primary {
-      min-width: 112px;
-      border-color: #1ec58e;
-      background: #0fa56f;
+      min-width: 118px;
+      border-color: #22cf8d;
+      background: linear-gradient(180deg, #14b87c, #0d9d68);
+      color: #03130c;
       font-weight: 850;
+      box-shadow: 0 6px 20px rgba(20, 184, 124, 0.25);
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 24px;
-      padding: 0 8px;
-      border: 1px solid #2f3b4a;
-      border-radius: 999px;
-      background: #0a0f16;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
+    .primary:hover { border-color: #4ce8ab; background: linear-gradient(180deg, #19c988, #0fa96f); }
+    .primary[disabled] { opacity: 0.6; cursor: progress; }
 
-    .pill.green {
-      border-color: rgba(38, 212, 147, 0.4);
-      color: #a1f8d4;
-    }
+    .jobs-pill { position: relative; }
+    .jobs-pill[data-busy="true"] { border-color: rgba(245, 192, 78, 0.6); color: #ffdd91; }
 
-    .pill.amber {
-      border-color: rgba(243, 189, 79, 0.45);
-      color: #ffda8b;
-    }
-
-    .pill.violet {
-      border-color: rgba(168, 121, 255, 0.45);
-      color: #d9c9ff;
-    }
-
-    .main {
+    /* ================= Workspace grid ================= */
+    .workspace {
       min-height: 0;
       display: grid;
-      grid-template-columns: 250px minmax(0, 1fr);
-      grid-template-rows: minmax(640px, 1fr) auto;
-      gap: 14px;
-      padding: 14px;
+      grid-template-columns: 252px minmax(0, 1fr) 332px;
+      gap: 12px;
+      padding: 12px 14px;
     }
 
-    .panel,
-    .viewer,
-    .inspector,
-    .timeline {
-      border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      background: rgba(16, 20, 27, 0.94);
+    .rail, .viewer, .inspector, .timeline {
+      border: 1px solid var(--line);
+      border-radius: var(--r-l);
+      background: rgba(12, 16, 25, 0.92);
       overflow: hidden;
     }
 
-    .panel {
-      min-height: 0;
+    /* ================= Left rail ================= */
+    .rail { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+
+    .tabs {
       display: grid;
-      grid-template-rows: auto auto minmax(0, 1fr);
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .panel-title {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      align-items: center;
-      padding: 12px;
-      border-bottom: 1px solid var(--line-soft);
+    .tab {
+      min-height: 30px;
+      border: 1px solid transparent;
+      border-radius: var(--r-s);
+      background: transparent;
+      color: var(--muted);
+      font-weight: 750;
+      font-size: 12px;
     }
 
-    .scene-list {
-      display: grid;
-      gap: 8px;
-      padding: 10px;
-      border-bottom: 1px solid var(--line-soft);
+    .tab[aria-selected="true"] {
+      border-color: var(--line-strong);
+      background: var(--panel-3);
+      color: var(--text);
     }
+
+    .rail-body { min-height: 0; overflow: auto; padding: 10px; display: grid; align-content: start; gap: 8px; }
 
     .scene-card {
-      --active: var(--green);
       display: grid;
-      grid-template-columns: 42px minmax(0, 1fr) auto;
-      gap: 9px;
+      grid-template-columns: 40px minmax(0, 1fr) auto;
+      gap: 10px;
       align-items: center;
       padding: 8px;
-      border: 1px solid #263140;
-      border-radius: 8px;
-      background: #0c1118;
+      border: 1px solid var(--line);
+      border-radius: var(--r-m);
+      background: var(--panel-2);
       text-align: left;
+      min-height: auto;
     }
 
-    .scene-card[data-scene="proof"] {
-      --active: var(--amber);
-    }
+    .scene-card:hover { border-color: color-mix(in srgb, var(--active) 60%, var(--line)); }
 
-    .scene-card[data-scene="demo"] {
-      --active: var(--violet);
-    }
-
-    .scene-card[data-scene="cta"] {
-      --active: var(--rose);
+    .scene-card.active {
+      border-color: var(--active);
+      background: color-mix(in srgb, var(--active) 10%, var(--panel-2));
+      box-shadow: inset 3px 0 0 var(--active);
     }
 
     .scene-thumb {
-      width: 42px;
-      height: 58px;
+      width: 40px;
+      height: 56px;
       border-radius: 6px;
       overflow: hidden;
       position: relative;
-      background:
-        radial-gradient(circle at 70% 42%, rgba(243, 189, 79, 0.55), transparent 24%),
-        linear-gradient(155deg, rgba(35, 199, 188, 0.34), rgba(10, 14, 20, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      flex: none;
     }
 
     .scene-thumb::after {
       content: "";
       position: absolute;
-      inset: 7px 11px;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      border-radius: 999px 999px 8px 8px;
-      opacity: 0.55;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(3, 5, 9, 0.55));
     }
 
-    .asset-bin {
-      min-height: 0;
-      overflow: auto;
-      padding: 10px;
-      display: grid;
-      align-content: start;
-      gap: 8px;
-    }
+    .scene-card strong { display: block; font-size: 12.5px; font-weight: 800; }
+    .scene-card .mono { color: var(--faint); }
 
     .asset {
       display: grid;
-      grid-template-columns: 48px minmax(0, 1fr) auto;
-      gap: 8px;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      gap: 10px;
       align-items: center;
       padding: 8px;
-      border: 1px solid #283443;
-      border-radius: 8px;
-      background: #0b1017;
+      border: 1px solid var(--line);
+      border-radius: var(--r-m);
+      background: var(--panel-2);
     }
 
     .asset-icon {
-      width: 48px;
-      height: 38px;
+      width: 42px;
+      height: 34px;
       display: grid;
       place-items: center;
-      border-radius: 7px;
-      background: linear-gradient(135deg, rgba(38, 212, 147, 0.26), rgba(95, 147, 255, 0.18));
-      color: #c8fff0;
+      border-radius: var(--r-s);
+      background: color-mix(in srgb, var(--active, var(--green)) 16%, #0a0f17);
+      border: 1px solid color-mix(in srgb, var(--active, var(--green)) 35%, transparent);
+      color: color-mix(in srgb, var(--active, var(--green)) 80%, white);
       font-weight: 900;
+      font-size: 11px;
     }
 
-    .viewer {
-      min-height: 0;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr) auto;
-    }
+    .asset strong { display: block; font-size: 12.5px; font-weight: 800; }
+    .asset span.tiny { display: block; }
+
+    .asset-add { min-height: 26px; padding: 0 9px; font-size: 11px; font-weight: 800; }
+
+    .rail-foot { padding: 10px; border-top: 1px solid var(--line); }
+    .rail-foot button { width: 100%; color: var(--muted); font-weight: 750; }
+    .rail-foot button:hover { color: var(--text); }
+
+    /* ================= Viewer / stage ================= */
+    .viewer { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 
     .viewer-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 12px;
-      align-items: center;
-      padding: 12px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .scene-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      min-width: 0;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .viewer-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .crumb { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .viewer-actions { display: flex; gap: 6px; }
 
-    .icon-btn {
-      width: 34px;
-      padding: 0;
-      font-weight: 900;
-    }
+    .icon-btn { width: 32px; padding: 0; font-weight: 800; font-size: 12px; color: var(--muted); }
+    .icon-btn[aria-pressed="true"] { border-color: var(--green); color: var(--green); background: rgba(45, 226, 155, 0.08); }
 
     .stage {
       min-height: 0;
       position: relative;
-      overflow: hidden;
       display: grid;
       place-items: center;
-      padding: 18px;
+      padding: 20px;
+      overflow: hidden;
       background:
-        linear-gradient(rgba(180, 205, 220, 0.052) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(180, 205, 220, 0.052) 1px, transparent 1px),
-        radial-gradient(circle at 58% 36%, rgba(95, 147, 255, 0.12), transparent 34%),
-        #080e15;
-      background-size: 30px 30px, 30px 30px, auto, auto;
+        radial-gradient(circle at 60% 30%, rgba(99, 154, 255, 0.07), transparent 40%),
+        var(--bg-2);
+    }
+
+    .stage.grid-on {
+      background-image:
+        linear-gradient(rgba(170, 200, 220, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(170, 200, 220, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 60% 30%, rgba(99, 154, 255, 0.07), transparent 40%);
+      background-size: 28px 28px, 28px 28px, auto;
     }
 
     .program-frame {
       position: relative;
       aspect-ratio: 9 / 16;
-      width: min(48vh, 420px);
+      height: min(100%, 74vh);
       max-width: 100%;
-      min-width: min(320px, 88vw);
-      border: 1px solid #39475a;
-      border-radius: 8px;
+      border: 1px solid #35455c;
+      border-radius: var(--r-m);
       overflow: hidden;
-      background: #05080c;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+      background: #05080d;
+      box-shadow: var(--shadow-pop);
+      touch-action: none;
     }
 
-    .program-frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      opacity: 0.82;
+    .scene-art { position: absolute; inset: 0; transition: opacity 0.25s ease; }
+
+    .scene-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+      opacity: 0.05;
+      pointer-events: none;
     }
 
     .safe-line {
       position: absolute;
-      pointer-events: none;
-      border: 1px dashed rgba(255, 255, 255, 0.18);
       inset: 5.5% 6%;
-      border-radius: 4px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      pointer-events: none;
+      transition: opacity 0.15s ease;
     }
 
-    .frame-chip {
+    .frame-hud {
       position: absolute;
+      top: 2.6%;
       left: 5.5%;
-      top: 2.8%;
-      padding: 4px 7px;
-      border-radius: 5px;
-      background: rgba(5, 7, 11, 0.62);
-      border: 1px solid rgba(243, 189, 79, 0.44);
-      color: #ffd37b;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.05em;
+      right: 5.5%;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 6;
     }
 
+    .caption-live {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 15.5%;
+      z-index: 5;
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(13px, 2.4vh, 19px);
+      line-height: 1.35;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .caption-live b { color: var(--amber); }
+
+    /* Layer selection boxes — direct manipulation */
     .selection {
       position: absolute;
-      border: 2px solid var(--green);
+      border: 1.5px solid color-mix(in srgb, var(--active) 55%, transparent);
       border-radius: 7px;
-      box-shadow: 0 0 0 1px rgba(5, 7, 11, 0.72), 0 0 26px rgba(38, 212, 147, 0.28);
-      pointer-events: none;
+      cursor: grab;
+      z-index: 4;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .selection::before {
-      content: attr(data-label);
+    .selection:hover { border-color: var(--active); }
+
+    .selection.active {
+      border: 2px solid var(--active);
+      box-shadow: 0 0 0 1px rgba(4, 6, 10, 0.7), 0 0 24px color-mix(in srgb, var(--active) 30%, transparent);
+      z-index: 5;
+    }
+
+    .selection.dragging { cursor: grabbing; }
+
+    .selection .sel-label {
       position: absolute;
-      left: 0;
-      top: -26px;
-      max-width: 100%;
-      padding: 4px 7px;
-      border-radius: 5px 5px 0 0;
-      background: var(--green);
-      color: #04100c;
+      left: -2px;
+      top: -24px;
+      max-width: 160px;
+      padding: 3px 7px;
+      border-radius: 5px 5px 5px 0;
+      background: var(--active);
+      color: var(--ink);
       font-size: 10px;
       font-weight: 900;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .selection::after {
-      content: "";
-      position: absolute;
-      right: -5px;
-      bottom: -5px;
-      width: 10px;
-      height: 10px;
-      border: 2px solid #05080c;
-      border-radius: 3px;
-      background: var(--green);
-    }
-
-    .select-kimodo {
-      left: 5.5%;
-      bottom: 4.5%;
-      width: 31.5%;
-      height: 22%;
-      border-color: var(--amber);
-      --green: var(--amber);
-    }
-
-    .select-caption {
-      left: 34%;
-      bottom: 17.6%;
-      width: 61%;
-      height: 9.4%;
-      border-color: var(--green);
-    }
-
-    .select-product {
-      left: 43%;
-      top: 29%;
-      width: 41%;
-      height: 34%;
-      border-color: var(--violet);
-      --green: var(--violet);
-    }
-
-    .select-background {
-      inset: 6% 5.5%;
-      border-color: var(--blue);
-      --green: var(--blue);
-    }
-
-    .ghost-selection {
       opacity: 0;
+      transform: translateY(3px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      pointer-events: none;
     }
 
-    .playhead-hud {
+    .selection.active .sel-label, .selection:hover .sel-label { opacity: 1; transform: none; }
+
+    .sel-handle {
       position: absolute;
-      right: 5.5%;
-      top: 3%;
-      display: flex;
-      gap: 6px;
+      right: -6px;
+      bottom: -6px;
+      width: 12px;
+      height: 12px;
+      border: 2px solid #05080d;
+      border-radius: 4px;
+      background: var(--active);
+      cursor: nwse-resize;
+      opacity: 0;
+      transition: opacity 0.15s ease;
     }
 
+    .selection.active .sel-handle { opacity: 1; }
+
+    .empty-state {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      display: grid;
+      place-content: center;
+      gap: 10px;
+      text-align: center;
+      padding: 24px;
+      background: rgba(4, 6, 10, 0.45);
+    }
+
+    .empty-state .glyph {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      color: var(--faint);
+      font-size: 20px;
+      font-weight: 300;
+    }
+
+    .empty-state strong { font-size: 13px; }
+    .empty-state .tiny { max-width: 220px; margin: 0 auto; }
+    .empty-state button { margin: 4px auto 0; }
+
+    /* Transport */
     .transport {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: auto auto minmax(0, 1fr) auto;
       gap: 10px;
       align-items: center;
-      padding: 10px 12px;
-      border-top: 1px solid var(--line-soft);
-      background: rgba(12, 16, 22, 0.97);
+      padding: 9px 12px;
+      border-top: 1px solid var(--line);
+      background: rgba(10, 13, 20, 0.96);
     }
+
+    .play-btn { width: 64px; font-weight: 850; }
+    .play-btn[data-playing="true"] { border-color: var(--green); color: var(--green); background: rgba(45, 226, 155, 0.08); }
 
     .scrub {
-      height: 8px;
-      border-radius: 999px;
-      overflow: hidden;
-      background: #222b36;
+      position: relative;
+      height: 22px;
+      display: grid;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
     }
 
-    .scrub div {
-      width: 23%;
+    .scrub-rail { height: 6px; border-radius: 999px; background: #1c2432; overflow: hidden; }
+
+    .scrub-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--green), var(--amber));
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--green), var(--teal));
     }
 
-    .inspector {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
+    .scrub-knob {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--text);
+      border: 2px solid var(--green);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px rgba(45, 226, 155, 0.5);
+      pointer-events: none;
     }
 
-    .inspector-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 310px;
-      gap: 0;
-      min-height: 0;
+    /* ================= Inspector ================= */
+    .inspector { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+
+    .insp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .layer-panel,
-    .tool-panel {
-      min-height: 0;
-      padding: 12px;
-      overflow: auto;
-    }
+    .insp-head strong { display: block; font-size: 12.5px; font-weight: 850; }
 
-    .tool-panel {
-      border-left: 1px solid var(--line-soft);
-      background: rgba(12, 16, 22, 0.72);
-    }
+    .insp-body { min-height: 0; overflow: auto; padding: 12px; display: grid; align-content: start; gap: 14px; }
 
-    .layer-stack,
-    .tool-grid,
-    .render-plan {
-      display: grid;
-      gap: 8px;
-    }
+    .layer-stack { display: grid; gap: 6px; }
 
     .layer-row {
-      --active: var(--green);
       display: grid;
-      grid-template-columns: 30px minmax(0, 1fr) auto;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
       align-items: center;
       gap: 9px;
-      padding: 9px;
-      border: 1px solid #2b3544;
-      border-radius: 8px;
-      background: #0b1017;
+      padding: 7px 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-m);
+      background: var(--panel-2);
       text-align: left;
+      min-height: auto;
     }
 
-    .layer-row[data-layer="kimodo"] {
-      --active: var(--amber);
-    }
+    .layer-row:hover { border-color: color-mix(in srgb, var(--active) 60%, var(--line)); }
 
-    .layer-row[data-layer="product"] {
-      --active: var(--violet);
-    }
-
-    .layer-row[data-layer="background"] {
-      --active: var(--blue);
+    .layer-row.active {
+      border-color: var(--active);
+      background: color-mix(in srgb, var(--active) 9%, var(--panel-2));
     }
 
     .layer-index {
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       display: grid;
       place-items: center;
-      border-radius: 7px;
-      background: #222b36;
+      border-radius: var(--r-s);
+      background: #1b2330;
       color: var(--muted);
-      font-size: 11px;
-      font-weight: 900;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
     }
 
-    .tool-grid {
-      grid-template-columns: 1fr 1fr;
+    .layer-row strong { display: block; font-size: 12px; font-weight: 800; }
+    .layer-row .tiny { display: block; font-size: 10.5px; }
+
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field { display: grid; gap: 5px; align-content: start; }
+    .field input, .field select { height: 31px; padding: 0 8px; font-size: 12px; }
+    .field.wide { grid-column: 1 / -1; }
+    .field textarea { font-size: 12px; }
+
+    .saved-flash {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
+
+    .saved-flash.show { opacity: 1; }
+
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
     .tool-card {
-      --active: var(--green);
-      min-height: 64px;
-      padding: 10px;
-      border: 1px solid #2b3544;
-      border-radius: 8px;
-      background: #0b1017;
+      min-height: 56px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-m);
+      background: var(--panel-2);
       text-align: left;
-    }
-
-    .tool-card[data-tool="kimodo"] {
-      --active: var(--amber);
-    }
-
-    .tool-card[data-tool="hyperframes"] {
-      --active: var(--violet);
-    }
-
-    .tool-card[data-tool="lawdis"] {
-      --active: var(--teal);
-    }
-
-    .tool-card[data-tool="tts"] {
-      --active: var(--rose);
-    }
-
-    .render-card {
       display: grid;
-      grid-template-columns: 24px minmax(0, 1fr) auto;
-      gap: 8px;
-      align-items: center;
-      padding: 8px;
-      border: 1px solid #2a3441;
-      border-radius: 8px;
-      background: #0b1017;
+      align-content: center;
+      gap: 1px;
     }
 
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 15px rgba(38, 212, 147, 0.4);
+    .tool-card:hover { border-color: color-mix(in srgb, var(--active) 65%, var(--line)); }
+
+    .tool-card.active {
+      border-color: var(--active);
+      background: color-mix(in srgb, var(--active) 10%, var(--panel-2));
     }
 
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .tool-card strong { font-size: 12px; font-weight: 800; }
+    .tool-card .tiny { font-size: 10.5px; }
 
-    .field {
-      display: grid;
-      gap: 5px;
-    }
+    .queue-list { display: grid; gap: 6px; }
 
-    .field input,
-    .field select {
-      height: 32px;
-      padding: 0 8px;
-    }
-
-    .field.wide {
-      grid-column: 1 / -1;
-    }
-
-    .timeline {
-      margin: 0 14px 14px;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-    }
-
-    .timeline-head {
-      display: grid;
-      grid-template-columns: 250px minmax(0, 1fr) auto;
-      gap: 12px;
-      align-items: center;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .time-ruler {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
+    .queue-empty {
+      padding: 14px 10px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--r-m);
+      text-align: center;
       color: var(--faint);
-      font-size: 10px;
+      font-size: 11.5px;
     }
 
-    .timeline-body {
+    .job {
+      position: relative;
       display: grid;
-      grid-template-columns: 130px minmax(0, 1fr);
-      min-height: 190px;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 9px;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--r-m);
+      background: var(--panel-2);
       overflow: hidden;
     }
 
-    .track-labels {
-      display: grid;
-      grid-template-rows: repeat(5, 36px);
-      border-right: 1px solid var(--line-soft);
-      background: rgba(10, 14, 20, 0.72);
+    .job strong { display: block; font-size: 11.5px; font-weight: 800; }
+    .job .tiny { display: block; font-size: 10px; }
+
+    .job-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--active, var(--green));
+      transition: width 0.12s linear;
     }
 
-    .track-label {
-      padding: 6px 10px;
-      border-bottom: 1px solid var(--line-soft);
+    .job[data-status="done"] { opacity: 0.75; }
+    .job[data-status="done"] .job-bar { width: 100%; }
+
+    /* ================= Timeline ================= */
+    .timeline { margin: 0 14px 12px; display: grid; grid-template-rows: auto auto auto; }
+
+    .timeline-head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--line);
     }
+
+    .timeline-head strong { font-size: 12.5px; font-weight: 850; }
+
+    .time-ruler {
+      display: flex;
+      justify-content: space-between;
+      color: var(--faint);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .timeline-body { display: grid; grid-template-columns: 128px minmax(0, 1fr); overflow: hidden; }
+
+    .track-labels { display: grid; border-right: 1px solid var(--line); background: rgba(9, 12, 18, 0.75); }
+
+    .track-label { padding: 5px 10px; border-bottom: 1px solid var(--line); display: grid; align-content: center; height: 34px; }
+    .track-label strong { display: block; font-size: 11px; font-weight: 800; }
+    .track-label span { display: block; color: var(--faint); font-size: 9.5px; }
 
     .tracks {
       position: relative;
       display: grid;
-      grid-template-rows: repeat(5, 36px);
       background:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-        #090e15;
-      background-size: calc(100% / 6) 100%;
-      overflow-x: auto;
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / calc(100% / 6) 100%,
+        #080c13;
+      cursor: crosshair;
     }
 
-    .track {
-      position: relative;
-      border-bottom: 1px solid var(--line-soft);
-      min-width: 680px;
-    }
+    .track { position: relative; height: 34px; border-bottom: 1px solid var(--line); }
 
     .timeline-block {
-      --active: var(--green);
       position: absolute;
-      top: 5px;
-      height: 26px;
+      top: 4px;
+      height: 25px;
       display: flex;
       align-items: center;
       gap: 6px;
       padding: 0 8px;
-      border: 1px solid color-mix(in srgb, var(--active) 45%, #253140);
-      border-radius: 7px;
-      background: color-mix(in srgb, var(--active) 13%, #0b1017);
+      border: 1px solid color-mix(in srgb, var(--active) 45%, #232e3f);
+      border-radius: var(--r-s);
+      background: color-mix(in srgb, var(--active) 14%, #0b1017);
       color: var(--text);
       font-size: 10px;
-      font-weight: 850;
+      font-weight: 800;
       white-space: nowrap;
+      overflow: hidden;
+      min-height: auto;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .timeline-block:hover { border-color: var(--active); }
+
+    .timeline-block.active {
+      border-color: var(--active);
+      background: color-mix(in srgb, var(--active) 26%, #0b1017);
+      box-shadow: 0 0 14px color-mix(in srgb, var(--active) 25%, transparent);
+    }
+
+    .timeline-block.wave {
+      background:
+        repeating-linear-gradient(90deg,
+          color-mix(in srgb, var(--active) 38%, transparent) 0 2px,
+          transparent 2px 5px) 0 60% / 100% 45% no-repeat,
+        color-mix(in srgb, var(--active) 10%, #0b1017);
     }
 
     .playhead {
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 23%;
+      left: 0%;
       width: 2px;
       background: var(--green);
-      box-shadow: 0 0 18px rgba(38, 212, 147, 0.55);
-      z-index: 2;
+      box-shadow: 0 0 16px rgba(45, 226, 155, 0.55);
+      z-index: 3;
+      pointer-events: none;
     }
 
     .playhead::before {
       content: "";
       position: absolute;
       left: -5px;
-      top: 0;
-      width: 12px;
-      height: 12px;
-      border-radius: 2px;
-      background: var(--green);
+      top: -1px;
+      border: 6px solid transparent;
+      border-top: 8px solid var(--green);
     }
 
     .agent-row {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      border-top: 1px solid var(--line-soft);
+      grid-template-columns: auto repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      background: rgba(9, 12, 18, 0.8);
+    }
+
+    .agent-title {
+      display: grid;
+      align-content: center;
+      gap: 1px;
+      padding: 8px 12px;
+      border-right: 1px solid var(--line);
+      width: 128px;
     }
 
     .agent-cell {
-      min-height: 44px;
-      padding: 8px 10px;
-      border-right: 1px solid var(--line-soft);
-      background: rgba(16, 20, 27, 0.82);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 6px 10px;
+      border-right: 1px solid var(--line);
     }
 
-    .agent-cell:last-child {
-      border-right: 0;
+    .agent-cell:last-child { border-right: 0; }
+    .agent-cell strong { display: block; font-size: 11px; font-weight: 800; }
+    .agent-cell .tiny { display: block; font-size: 10px; }
+
+    .agent-cell .dot { background: var(--faint); box-shadow: none; }
+
+    .agents-on .agent-cell .dot {
+      background: var(--violet);
+      box-shadow: 0 0 10px var(--violet);
+      animation: pulse 1.6s ease-in-out infinite;
     }
 
-    @media (min-width: 1220px) {
-      .main {
-        grid-template-columns: 260px minmax(0, 1fr) 370px;
-        grid-template-rows: minmax(660px, 1fr);
-      }
+    @keyframes pulse { 50% { opacity: 0.35; } }
 
-      .inspector {
-        grid-column: auto;
-      }
-
-      .inspector-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .tool-panel {
-        border-left: 0;
-        border-top: 1px solid var(--line-soft);
-      }
+    /* ================= Status bar ================= */
+    .statusbar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 6px 16px;
+      border-top: 1px solid var(--line);
+      background: rgba(8, 11, 17, 0.97);
+      color: var(--faint);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
     }
 
-    @media (max-width: 880px) {
-      .topbar,
-      .main,
-      .timeline-head,
-      .timeline-body {
-        grid-template-columns: 1fr;
-      }
+    .statusbar .mid { text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
-      .main {
-        grid-template-rows: auto minmax(620px, 1fr) auto;
-      }
+    /* ================= Toasts ================= */
+    .toasts {
+      position: fixed;
+      right: 16px;
+      bottom: 44px;
+      z-index: 60;
+      display: grid;
+      gap: 8px;
+      justify-items: end;
+    }
 
-      .panel {
-        min-height: 560px;
-      }
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: 340px;
+      padding: 9px 12px;
+      border: 1px solid color-mix(in srgb, var(--active, var(--green)) 45%, var(--line-strong));
+      border-radius: var(--r-m);
+      background: rgba(13, 17, 26, 0.97);
+      box-shadow: var(--shadow-pop);
+      font-size: 12px;
+      font-weight: 650;
+      animation: toast-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    }
 
-      .brief-bar,
-      .transport,
-      .inspector-grid {
-        grid-template-columns: 1fr;
-      }
+    .toast.leaving { opacity: 0; transform: translateY(6px); transition: all 0.25s ease; }
 
-      .tool-panel {
-        border-left: 0;
-        border-top: 1px solid var(--line-soft);
-      }
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    }
 
-      .track-labels {
-        display: none;
-      }
+    /* ================= Overlays: palette + shortcuts + hint ================= */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: grid;
+      justify-items: center;
+      align-content: start;
+      padding-top: 12vh;
+      background: rgba(3, 5, 9, 0.6);
+      backdrop-filter: blur(3px);
+    }
 
-      .agent-row {
-        grid-template-columns: 1fr 1fr;
-      }
+    .overlay[hidden] { display: none; }
+
+    .palette {
+      width: min(560px, 92vw);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-l);
+      background: rgba(13, 17, 26, 0.98);
+      box-shadow: var(--shadow-pop);
+      overflow: hidden;
+      animation: toast-in 0.18s ease;
+    }
+
+    .palette input {
+      height: 46px;
+      padding: 0 16px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      font-size: 14px;
+    }
+
+    .palette-list { max-height: 320px; overflow: auto; padding: 6px; }
+
+    .palette-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 9px 11px;
+      border: 0;
+      border-radius: var(--r-s);
+      background: transparent;
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .palette-item .tiny { font-size: 10px; color: var(--faint); }
+    .palette-item.sel { background: rgba(45, 226, 155, 0.1); color: var(--text); }
+    .palette-empty { padding: 18px; text-align: center; color: var(--faint); font-size: 12px; }
+
+    .sheet {
+      width: min(520px, 92vw);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--r-l);
+      background: rgba(13, 17, 26, 0.98);
+      box-shadow: var(--shadow-pop);
+      padding: 18px;
+      animation: toast-in 0.18s ease;
+    }
+
+    .sheet h2 { margin: 0 0 12px; font-size: 14px; }
+    .shortcut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 22px; }
+    .shortcut-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+    .sheet .tiny { display: block; margin-top: 14px; text-align: center; }
+
+    .hint {
+      position: fixed;
+      left: 50%;
+      bottom: 44px;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: rgba(13, 17, 26, 0.97);
+      box-shadow: var(--shadow-pop);
+      font-size: 11.5px;
+      color: var(--muted);
+      animation: toast-in 0.3s ease;
+    }
+
+    .hint button { min-height: 22px; padding: 0 8px; font-size: 10.5px; border-radius: 999px; }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 1180px) {
+      .workspace { grid-template-columns: 220px minmax(0, 1fr); }
+      .inspector { grid-column: 1 / -1; }
+      .insp-body { grid-template-columns: 1fr 1fr; display: grid; gap: 14px; }
+      .program-frame { height: min(100%, 62vh); }
+    }
+
+    @media (max-width: 820px) {
+      .topbar { grid-template-columns: 1fr; }
+      .workspace { grid-template-columns: 1fr; padding: 10px; gap: 10px; }
+      .insp-body { grid-template-columns: 1fr; }
+      .timeline { margin: 0 10px 10px; }
+      .timeline-body { grid-template-columns: 1fr; }
+      .track-labels { display: none; }
+      .agent-row { grid-template-columns: 1fr 1fr; }
+      .agent-title { width: auto; grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); }
+      .statusbar { grid-template-columns: 1fr; text-align: center; }
+      .statusbar .mid, .statusbar .right { display: none; }
+      .stage { min-height: 62vh; }
+      .program-frame { height: 56vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="app" id="app">
+    <!-- ================= Top bar ================= -->
     <header class="topbar">
       <div class="brand">
-        <div class="mark">G</div>
+        <div class="mark" aria-hidden="true">G</div>
         <div>
           <strong>Gemmy Studio</strong>
-          <span>Video</span>
+          <span class="label">Video &middot; local</span>
         </div>
       </div>
+
       <div class="brief-bar">
         <span class="pill green">Shortform</span>
-        <input value="Hidden compute explainer" aria-label="Project brief" />
-        <span class="tiny mono">9:16 / 34s</span>
+        <input id="brief-input" value="Hidden compute explainer" aria-label="Project brief" spellcheck="false" />
+        <span class="pill mono" id="format-pill">9:16 &middot; 34s &middot; 30fps</span>
       </div>
+
       <div class="actions">
-        <span class="pill">direct</span>
-        <span class="pill amber">agents off</span>
-        <button class="primary" type="button">Render Scene</button>
+        <button class="pill jobs-pill" id="jobs-pill" type="button" title="Render queue">queue 0</button>
+        <button class="btn-toggle" id="btn-agents" type="button" aria-pressed="false" title="Toggle agent crew (A)">Agents off</button>
+        <button class="btn-quiet icon-btn" id="btn-palette" type="button" title="Command palette (Ctrl+K)">&#8984;K</button>
+        <button class="primary" id="btn-render-scene" type="button" title="Render active scene (R)">Render scene</button>
       </div>
     </header>
 
-    <main class="main">
-      <aside class="panel">
-        <div class="panel-title">
-          <div>
-            <strong>Scenes</strong>
-            <span>4 cuts</span>
-          </div>
-          <button class="icon-btn" type="button">+</button>
+    <!-- ================= Workspace ================= -->
+    <main class="workspace">
+      <aside class="rail" aria-label="Scenes and assets">
+        <div class="tabs" role="tablist">
+          <button class="tab" id="tab-scenes" role="tab" aria-selected="true" type="button">Scenes</button>
+          <button class="tab" id="tab-assets" role="tab" aria-selected="false" type="button">Assets</button>
         </div>
-
-        <div class="scene-list">
-          <button class="scene-card active" type="button" data-scene="hook">
-            <span class="scene-thumb"></span>
-            <span><strong>01 Hook</strong><span>0:00-0:07</span></span>
-            <span class="pill green">live</span>
-          </button>
-          <button class="scene-card" type="button" data-scene="proof">
-            <span class="scene-thumb"></span>
-            <span><strong>02 Proof</strong><span>0:07-0:15</span></span>
-            <span class="tiny">draft</span>
-          </button>
-          <button class="scene-card" type="button" data-scene="demo">
-            <span class="scene-thumb"></span>
-            <span><strong>03 Demo</strong><span>0:15-0:27</span></span>
-            <span class="tiny">draft</span>
-          </button>
-          <button class="scene-card" type="button" data-scene="cta">
-            <span class="scene-thumb"></span>
-            <span><strong>04 CTA</strong><span>0:27-0:34</span></span>
-            <span class="tiny">empty</span>
-          </button>
-        </div>
-
-        <div class="asset-bin">
-          <div class="panel-title" style="padding: 0 0 8px; border: 0">
-            <div><strong>Frames</strong><span>reusable</span></div>
-          </div>
-          <div class="asset">
-            <span class="asset-icon">HF</span>
-            <span><strong>Proof bar</strong><span>caption</span></span>
-            <span class="pill violet">HF</span>
-          </div>
-          <div class="asset">
-            <span class="asset-icon">KM</span>
-            <span><strong>Actor box</strong><span>Kimodo</span></span>
-            <span class="pill amber">layer</span>
-          </div>
-          <div class="asset">
-            <span class="asset-icon">BG</span>
-            <span><strong>Server room</strong><span>background</span></span>
-            <span class="tiny">image</span>
-          </div>
-          <div class="asset">
-            <span class="asset-icon">VO</span>
-            <span><strong>Voice</strong><span>timed</span></span>
-            <span class="tiny">audio</span>
-          </div>
+        <div class="rail-body" id="scene-list" role="tabpanel" aria-label="Scene list"></div>
+        <div class="rail-body" id="asset-list" role="tabpanel" aria-label="Asset bin" hidden></div>
+        <div class="rail-foot">
+          <button id="btn-add-scene" type="button">+ Add scene</button>
         </div>
       </aside>
 
-      <section class="viewer">
+      <section class="viewer" aria-label="Program viewer">
         <div class="viewer-head">
-          <div class="scene-meta">
-            <span class="pill green" id="scene-chip">Scene 01</span>
-            <span class="pill" id="scene-name">Hidden Compute</span>
-            <span class="pill amber"><b id="selected-layer">Actor box</b></span>
+          <div class="crumb">
+            <span class="pill green" id="crumb-scene">Scene 01</span>
+            <span class="pill" id="crumb-name">Hook</span>
+            <span class="pill amber" id="crumb-layer">Actor box</span>
           </div>
           <div class="viewer-actions">
-            <button class="icon-btn" type="button">B</button>
-            <button class="icon-btn" type="button">S</button>
-            <button type="button">Preview</button>
+            <button class="icon-btn" id="btn-safe" type="button" aria-pressed="true" title="Safe margins (S)">S</button>
+            <button class="icon-btn" id="btn-grid" type="button" aria-pressed="true" title="Stage grid (G)">G</button>
+            <button class="icon-btn" id="btn-keys" type="button" aria-pressed="false" title="Keyboard shortcuts (?)">?</button>
           </div>
         </div>
 
-        <div class="stage">
-          <div class="program-frame">
-            <img src="reference-hidden-compute.png" alt="" />
-            <div class="safe-line"></div>
-            <div class="frame-chip">FRAME</div>
-            <div class="playhead-hud">
-              <span class="pill green">0:05.1</span>
-              <span class="pill">1080x1920</span>
+        <div class="stage grid-on" id="stage">
+          <div class="program-frame" id="frame">
+            <div class="scene-art" id="scene-art"></div>
+            <div class="safe-line" id="safe-line"></div>
+            <div class="frame-hud">
+              <span class="pill amber" id="hud-scene">SCENE 01</span>
+              <span style="display:flex;gap:6px">
+                <span class="pill green mono" id="hud-time">0:00.0</span>
+                <span class="pill mono">1080&times;1920</span>
+              </span>
             </div>
-            <div class="selection select-kimodo" data-selection="kimodo" data-label="Actor box"></div>
-            <div class="selection select-caption ghost-selection" data-selection="caption" data-label="Caption bar"></div>
-            <div class="selection select-product ghost-selection" data-selection="product" data-label="Compute"></div>
-            <div class="selection select-background ghost-selection" data-selection="background" data-label="Background"></div>
+            <div class="caption-live" id="caption-live" aria-live="off"></div>
+            <div id="selections"></div>
+            <div class="empty-state" id="empty-state" hidden>
+              <span class="glyph">+</span>
+              <strong>This scene is empty</strong>
+              <span class="tiny">Generate a background with Krea&nbsp;2, then stack cutouts, motion and captions on top.</span>
+              <button class="primary" id="btn-empty-generate" type="button">Generate background</button>
+            </div>
           </div>
         </div>
 
         <div class="transport">
-          <button type="button">Play</button>
-          <div class="scrub"><div></div></div>
-          <span class="tiny mono">scene -> timeline</span>
+          <button class="play-btn" id="btn-play" type="button" data-playing="false" title="Play / pause (Space)">&#9654; Play</button>
+          <button class="icon-btn" id="btn-loop" type="button" aria-pressed="true" title="Loop playback (L)">&#8635;</button>
+          <div class="scrub" id="scrub" role="slider" aria-label="Timeline position" aria-valuemin="0" aria-valuemax="34" aria-valuenow="0" tabindex="0">
+            <div class="scrub-rail"><div class="scrub-fill" id="scrub-fill"></div></div>
+            <div class="scrub-knob" id="scrub-knob"></div>
+          </div>
+          <span class="mono tiny" id="time-readout">0:00.0 / 0:34.0</span>
         </div>
       </section>
 
-      <aside class="inspector">
-        <div class="panel-title">
+      <aside class="inspector" aria-label="Layer inspector">
+        <div class="insp-head">
           <div>
-            <strong>Layer</strong>
-            <span>current selection</span>
+            <strong id="insp-title">Layer</strong>
+            <span class="label" id="insp-sub">current selection</span>
           </div>
-          <span class="pill green">ready</span>
+          <span style="display:flex;align-items:center;gap:8px">
+            <span class="saved-flash" id="saved-flash">saved</span>
+            <span class="pill green" id="insp-status">ready</span>
+          </span>
         </div>
 
-        <div class="inspector-grid">
-          <div class="layer-panel">
-            <div class="layer-stack">
-              <button class="layer-row" type="button" data-layer="background">
-                <span class="layer-index">1</span>
-                <span><strong>Background</strong><span>Krea drift</span></span>
-                <span class="pill">base</span>
-              </button>
-              <button class="layer-row" type="button" data-layer="product">
-                <span class="layer-index">2</span>
-                <span><strong>Compute asset</strong><span>cutout</span></span>
-                <span class="pill violet">asset</span>
-              </button>
-              <button class="layer-row active" type="button" data-layer="kimodo">
-                <span class="layer-index">3</span>
-                <span><strong>Actor box</strong><span>SOMA</span></span>
-                <span class="pill amber">motion</span>
-              </button>
-              <button class="layer-row" type="button" data-layer="caption">
-                <span class="layer-index">4</span>
-                <span><strong>Caption bar</strong><span>words</span></span>
-                <span class="pill green">text</span>
-              </button>
-            </div>
-
-            <div class="field-grid">
-              <label class="field wide">
-                <span class="tiny">Note</span>
-                <textarea id="layer-prompt">Yellow SOMA actor, boxed lower left, subtle glow.</textarea>
-              </label>
-              <label class="field">
-                <span class="tiny">Frame template</span>
-                <select id="template-field">
-                  <option>Actor box</option>
-                  <option>Caption bar</option>
-                  <option>Product card</option>
-                  <option>Full frame</option>
-                </select>
-              </label>
-              <label class="field">
-                <span class="tiny">Source</span>
-                <select id="source-field">
-                  <option>Kimodo walk</option>
-                  <option>Transcript</option>
-                  <option>Background</option>
-                  <option>Cutout</option>
-                </select>
-              </label>
-              <label class="field">
-                <span class="tiny">Timing</span>
-                <input id="timing-field" value="0:00.8 -> 0:07.0" />
-              </label>
-              <label class="field">
-                <span class="tiny">Render</span>
-                <input id="render-field" value="Frame props" />
-              </label>
-            </div>
+        <div class="insp-body">
+          <div>
+            <div class="label" style="margin-bottom:8px">Layers &middot; top first</div>
+            <div class="layer-stack" id="layer-stack"></div>
           </div>
 
-          <div class="tool-panel">
-            <div class="panel-title" style="padding: 0 0 10px; border: 0">
-              <div><strong>Actions</strong><span>on layer</span></div>
-            </div>
-            <div class="tool-grid">
-              <button class="tool-card" type="button" data-tool="image">
-                <strong>Generate</strong>
-                <span>Krea / Ideogram</span>
-              </button>
-              <button class="tool-card" type="button" data-tool="lawdis">
-                <strong>Cutout</strong>
-                <span>LawDIS</span>
-              </button>
-              <button class="tool-card active" type="button" data-tool="kimodo">
-                <strong>Motion</strong>
-                <span>Kimodo</span>
-              </button>
-              <button class="tool-card" type="button" data-tool="hyperframes">
-                <strong>Frame</strong>
-                <span>HyperFrames</span>
-              </button>
-              <button class="tool-card" type="button" data-tool="tts">
-                <strong>Voice</strong>
-                <span>TTS</span>
-              </button>
-              <button class="tool-card" type="button" data-tool="agent">
-                <strong>Agent</strong>
-                <span>optional</span>
-              </button>
-            </div>
+          <div class="field-grid" id="fields">
+            <label class="field wide">
+              <span class="label">Prompt / note</span>
+              <textarea id="f-prompt" spellcheck="false"></textarea>
+            </label>
+            <label class="field">
+              <span class="label">Frame template</span>
+              <select id="f-template">
+                <option>Actor box</option>
+                <option>Caption bar</option>
+                <option>Product card</option>
+                <option>Proof bar</option>
+                <option>Full frame</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="label">Source</span>
+              <select id="f-source">
+                <option>Kimodo walk</option>
+                <option>Transcript</option>
+                <option>Background</option>
+                <option>Cutout</option>
+                <option>Generated still</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="label">Timing</span>
+              <input id="f-timing" class="mono" spellcheck="false" />
+            </label>
+            <label class="field">
+              <span class="label">Position &middot; live</span>
+              <input id="f-position" class="mono" readonly tabindex="-1" />
+            </label>
+          </div>
 
-            <div class="panel-title" style="padding: 14px 0 10px; border: 0">
-              <div><strong>Render</strong><span id="render-summary">Direct scene</span></div>
-            </div>
-            <div class="render-plan">
-              <div class="render-card"><span class="dot"></span><span><strong>Assets</strong></span><span class="tiny">ready</span></div>
-              <div class="render-card"><span class="dot"></span><span><strong>Frame</strong></span><span class="tiny">ready</span></div>
-              <div class="render-card"><span class="dot"></span><span><strong>Scene</strong></span><span class="tiny">queued</span></div>
+          <div>
+            <div class="label" style="margin-bottom:8px">Run on this layer</div>
+            <div class="tool-grid" id="tool-grid"></div>
+          </div>
+
+          <div>
+            <div class="label" style="margin-bottom:8px">Render queue</div>
+            <div class="queue-list" id="queue-list">
+              <div class="queue-empty" id="queue-empty">Queue is idle &mdash; run a tool or render the scene.</div>
             </div>
           </div>
         </div>
       </aside>
     </main>
 
-    <section class="timeline">
+    <!-- ================= Timeline ================= -->
+    <section class="timeline" aria-label="Timeline">
       <div class="timeline-head">
         <div>
           <strong>Timeline</strong>
-          <span class="tiny">34s</span>
+          <span class="tiny mono" id="timeline-length">34s</span>
         </div>
-        <div class="time-ruler">
-          <span>0:00</span>
-          <span>0:06</span>
-          <span>0:12</span>
-          <span>0:18</span>
-          <span>0:24</span>
-          <span>0:30</span>
-        </div>
-        <button class="primary" type="button">Render Timeline</button>
+        <div class="time-ruler" id="ruler"></div>
+        <button id="btn-render-timeline" type="button">Render timeline</button>
       </div>
 
       <div class="timeline-body">
-        <div class="track-labels">
-          <div class="track-label"><strong>Scene</strong><span>clips</span></div>
-          <div class="track-label"><strong>Frame</strong><span>overlays</span></div>
-          <div class="track-label"><strong>Motion</strong><span>moves</span></div>
-          <div class="track-label"><strong>Text</strong><span>words</span></div>
-          <div class="track-label"><strong>Audio</strong><span>sound</span></div>
-        </div>
-        <div class="tracks">
-          <div class="playhead"></div>
-          <div class="track">
-            <button class="timeline-block active" style="left: 0%; width: 22%; --active: var(--green)" data-scene="hook">01 Hook</button>
-            <button class="timeline-block" style="left: 23%; width: 23%; --active: var(--amber)" data-scene="proof">02 Proof</button>
-            <button class="timeline-block" style="left: 47%; width: 30%; --active: var(--violet)" data-scene="demo">03 Demo</button>
-            <button class="timeline-block" style="left: 78%; width: 18%; --active: var(--rose)" data-scene="cta">04 CTA</button>
-          </div>
-          <div class="track">
-            <span class="timeline-block" style="left: 4%; width: 18%; --active: var(--green)">proof bar</span>
-            <span class="timeline-block" style="left: 10%; width: 12%; --active: var(--amber)">actor box</span>
-            <span class="timeline-block" style="left: 49%; width: 18%; --active: var(--violet)">product card</span>
-          </div>
-          <div class="track">
-            <span class="timeline-block" style="left: 8%; width: 14%; --active: var(--amber)">kimodo walk</span>
-            <span class="timeline-block" style="left: 27%; width: 16%; --active: var(--teal)">layer-scene parallax</span>
-            <span class="timeline-block" style="left: 51%; width: 20%; --active: var(--blue)">image-video drift</span>
-          </div>
-          <div class="track">
-            <span class="timeline-block" style="left: 4%; width: 17%; --active: var(--green)">one prompt is not...</span>
-            <span class="timeline-block" style="left: 25%; width: 20%; --active: var(--green)">proof line 2</span>
-            <span class="timeline-block" style="left: 52%; width: 21%; --active: var(--green)">reveal caption</span>
-          </div>
-          <div class="track">
-            <span class="timeline-block" style="left: 0%; width: 72%; --active: var(--rose)">voiceover take 03</span>
-            <span class="timeline-block" style="left: 0%; width: 96%; --active: var(--blue)">low synth bed</span>
-          </div>
-        </div>
+        <div class="track-labels" id="track-labels"></div>
+        <div class="tracks" id="tracks" title="Click to seek"></div>
       </div>
 
-      <div class="agent-row">
-        <div class="agent-cell"><strong>Director</strong><span>idle</span></div>
-        <div class="agent-cell"><strong>Visual</strong><span>idle</span></div>
-        <div class="agent-cell"><strong>Motion</strong><span>idle</span></div>
-        <div class="agent-cell"><strong>Audio</strong><span>idle</span></div>
-        <div class="agent-cell"><strong>QA</strong><span>idle</span></div>
+      <div class="agent-row" id="agent-row">
+        <div class="agent-title">
+          <strong style="font-size:11px">Agent crew</strong>
+          <span class="tiny" id="agent-mode">direct mode</span>
+        </div>
       </div>
     </section>
+
+    <!-- ================= Status bar ================= -->
+    <footer class="statusbar">
+      <span>local &middot; llama.cpp b9692 &middot; gemma-4-26b-mtp</span>
+      <span class="mid">Space play &middot; &larr;/&rarr; seek &middot; 1-4 scenes &middot; Ctrl+K commands &middot; ? shortcuts</span>
+      <span class="right" id="status-right">&mdash;</span>
+    </footer>
+  </div>
+
+  <!-- ================= Floating UI ================= -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <div class="hint" id="hint" hidden>
+    <span>Tip: drag the boxes on the frame, press <kbd>Space</kbd> to preview, <kbd>Ctrl</kbd>+<kbd>K</kbd> for commands.</span>
+    <button id="hint-close" type="button">Got it</button>
+  </div>
+
+  <div class="overlay" id="palette-overlay" hidden>
+    <div class="palette" role="dialog" aria-label="Command palette">
+      <input id="palette-input" placeholder="Type a command&hellip; (scenes, layers, tools, render)" spellcheck="false" autocomplete="off" />
+      <div class="palette-list" id="palette-list"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="keys-overlay" hidden>
+    <div class="sheet" role="dialog" aria-label="Keyboard shortcuts">
+      <h2>Keyboard shortcuts</h2>
+      <div class="shortcut-grid">
+        <div class="shortcut-row"><span>Play / pause</span><kbd>Space</kbd></div>
+        <div class="shortcut-row"><span>Seek &plusmn;1s (&plusmn;5s)</span><span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> + <kbd>Shift</kbd></span></div>
+        <div class="shortcut-row"><span>Jump to scene</span><span><kbd>1</kbd>&hellip;<kbd>9</kbd></span></div>
+        <div class="shortcut-row"><span>Command palette</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd></span></div>
+        <div class="shortcut-row"><span>Render scene</span><kbd>R</kbd></div>
+        <div class="shortcut-row"><span>Toggle agents</span><kbd>A</kbd></div>
+        <div class="shortcut-row"><span>Safe margins</span><kbd>S</kbd></div>
+        <div class="shortcut-row"><span>Stage grid</span><kbd>G</kbd></div>
+        <div class="shortcut-row"><span>Loop playback</span><kbd>L</kbd></div>
+        <div class="shortcut-row"><span>This sheet / close</span><span><kbd>?</kbd> <kbd>Esc</kbd></span></div>
+      </div>
+      <span class="tiny">Mockup &mdash; every control gives feedback, renders are simulated.</span>
+    </div>
   </div>
 
   <script>
-    const scenes = {
-      hook: ["Scene 01", "Hook", "Actor box", "Direct scene"],
-      proof: ["Scene 02", "Proof", "Caption bar", "Layered scene"],
-      demo: ["Scene 03", "Demo", "Compute asset", "Motion scene"],
-      cta: ["Scene 04", "CTA", "Background", "Timeline render"]
+    "use strict";
+
+    /* ================= Helpers ================= */
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+    const el = (tag, cls, html) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (html !== undefined) n.innerHTML = html;
+      return n;
+    };
+    const accentVar = (name) => `var(--${name})`;
+    const fmt = (t) => {
+      const m = Math.floor(t / 60);
+      const s = t - m * 60;
+      return `${m}:${s < 10 ? "0" : ""}${s.toFixed(1)}`;
     };
 
-    const layers = {
-      background: {
-        label: "Background",
-        selection: "background",
-        prompt: "Server room plate with slow drift.",
-        template: "Full frame",
-        source: "Background",
-        timing: "0:00.0 -> 0:07.0",
-        render: "image-video drift"
+    /* ================= Data ================= */
+    const ARTS = {
+      hook: "radial-gradient(circle at 68% 34%, rgba(245,192,78,0.5), transparent 30%), radial-gradient(circle at 24% 78%, rgba(45,226,155,0.32), transparent 42%), linear-gradient(158deg, #123a3d 0%, #0a1420 55%, #060a11 100%)",
+      proof: "radial-gradient(circle at 30% 26%, rgba(245,192,78,0.42), transparent 34%), radial-gradient(circle at 78% 72%, rgba(99,154,255,0.3), transparent 44%), linear-gradient(200deg, #2b2413 0%, #101018 55%, #07090f 100%)",
+      demo: "radial-gradient(circle at 62% 60%, rgba(169,133,255,0.4), transparent 38%), radial-gradient(circle at 18% 24%, rgba(43,200,192,0.28), transparent 40%), linear-gradient(168deg, #1d1533 0%, #0d0f1c 60%, #06080f 100%)",
+      cta: "radial-gradient(circle at 50% 40%, rgba(242,116,143,0.36), transparent 42%), linear-gradient(180deg, #241019 0%, #0d0a12 60%, #06070d 100%)",
+      extra: "radial-gradient(circle at 40% 30%, rgba(99,154,255,0.4), transparent 40%), linear-gradient(190deg, #10203a 0%, #0a101c 60%, #06080f 100%)"
+    };
+
+    const mkLayer = (id, name, sub, kind, accent, prompt, template, source, timing, render, box) =>
+      ({ id, name, sub, kind, accent, prompt, template, source, timing, render, box });
+
+    const SCENES = [
+      {
+        id: "hook", name: "Hook", start: 0, end: 7, status: "live", accent: "green", art: ARTS.hook,
+        layers: [
+          mkLayer("caption", "Caption bar", "Parakeet v2 words", "text", "green",
+            "Bold caption bar, word-timed highlights.", "Caption bar", "Transcript", "0:02.8 → 0:06.8", "caption overlay",
+            { x: 12, y: 72, w: 76, h: 9 }),
+          mkLayer("kimodo", "Actor box", "Kimodo SOMA Rigplay", "motion", "amber",
+            "Yellow SOMA actor, boxed lower left, subtle glow.", "Actor box", "Kimodo walk", "0:00.8 → 0:07.0", "frame props",
+            { x: 6, y: 62, w: 30, h: 26 }),
+          mkLayer("product", "Compute asset", "LawDIS HQ cutout", "asset", "violet",
+            "Glass compute cutout, held center-right.", "Product card", "Cutout", "0:01.4 → 0:07.0", "product layer",
+            { x: 46, y: 26, w: 42, h: 32 }),
+          mkLayer("bg", "Background", "Krea 2 + drift", "base", "blue",
+            "Server room plate with slow push-in drift.", "Full frame", "Background", "0:00.0 → 0:07.0", "image-video drift",
+            { x: 4, y: 4, w: 92, h: 92 })
+        ]
       },
-      product: {
-        label: "Compute asset",
-        selection: "product",
-        prompt: "Glass compute cutout, held center-right.",
-        template: "Product card",
-        source: "Cutout",
-        timing: "0:01.4 -> 0:07.0",
-        render: "product layer"
+      {
+        id: "proof", name: "Proof", start: 7, end: 15, status: "draft", accent: "amber", art: ARTS.proof,
+        layers: [
+          mkLayer("proofbar", "Proof bar", "HyperFrames overlay", "text", "green",
+            "Receipt-style proof bar, count-up numbers.", "Proof bar", "Transcript", "0:07.4 → 0:14.6", "caption overlay",
+            { x: 10, y: 14, w: 80, h: 12 }),
+          mkLayer("chart", "Bench chart", "Ideogram 4 still", "asset", "violet",
+            "Clean tok/s bench chart, dark glass card.", "Product card", "Generated still", "0:08.2 → 0:15.0", "product layer",
+            { x: 18, y: 34, w: 64, h: 34 }),
+          mkLayer("bg", "Background", "Ideogram 4 plate", "base", "blue",
+            "Macro GPU board, shallow depth of field.", "Full frame", "Background", "0:07.0 → 0:15.0", "hold-breathe",
+            { x: 4, y: 4, w: 92, h: 92 })
+        ]
       },
-      kimodo: {
-        label: "Actor box",
-        selection: "kimodo",
-        prompt: "Yellow SOMA actor, boxed lower left, subtle glow.",
-        template: "Actor box",
-        source: "Kimodo walk",
-        timing: "0:00.8 -> 0:07.0",
-        render: "frame props"
+      {
+        id: "demo", name: "Demo", start: 15, end: 27, status: "draft", accent: "violet", art: ARTS.demo,
+        layers: [
+          mkLayer("caption", "Reveal caption", "Parakeet v2 words", "text", "green",
+            "Reveal caption, staggered word pop.", "Caption bar", "Transcript", "0:17.6 → 0:24.4", "caption overlay",
+            { x: 12, y: 74, w: 76, h: 9 }),
+          mkLayer("screen", "Terminal card", "layer-scene parallax", "asset", "teal",
+            "Floating terminal running gemmy agent --dry-run.", "Product card", "Cutout", "0:15.8 → 0:26.2", "parallax layer",
+            { x: 14, y: 24, w: 72, h: 38 }),
+          mkLayer("bg", "Background", "LTX 2.3 clip", "base", "blue",
+            "Slow dolly through a neon rack corridor.", "Full frame", "Background", "0:15.0 → 0:27.0", "ltx clip",
+            { x: 4, y: 4, w: 92, h: 92 })
+        ]
       },
-      caption: {
-        label: "Caption bar",
-        selection: "caption",
-        prompt: "Bold caption bar, word-timed.",
-        template: "Caption bar",
-        source: "Transcript",
-        timing: "0:02.8 -> 0:06.8",
-        render: "caption overlay"
+      { id: "cta", name: "CTA", start: 27, end: 34, status: "empty", accent: "rose", art: ARTS.cta, layers: [] }
+    ];
+
+    const CAPTIONS = [
+      { t: [0.8, 3.4], text: "one prompt is not a video" },
+      { t: [3.6, 6.8], text: "so we gave it a studio" },
+      { t: [7.4, 10.9], text: "every layer is a local model" },
+      { t: [11.2, 14.6], text: "119 tok/s on one gpu" },
+      { t: [17.6, 20.9], text: "the agent plans the scene" },
+      { t: [21.2, 24.4], text: "gemmy renders the cut" },
+      { t: [28.0, 33.2], text: "build yours — gemmy agent" }
+    ];
+
+    const OVERLAYS = [
+      { label: "proof bar", t: [7.4, 14.6], accent: "green" },
+      { label: "actor box", t: [0.8, 7.0], accent: "amber" },
+      { label: "product card", t: [15.8, 26.2], accent: "violet" }
+    ];
+
+    const MOTION = [
+      { label: "kimodo walk", t: [0.8, 5.6], accent: "amber" },
+      { label: "layer-scene parallax", t: [9.0, 14.5], accent: "teal" },
+      { label: "image-video drift", t: [17.5, 24.0], accent: "blue" }
+    ];
+
+    const AUDIO = [
+      { label: "voiceover take 03", t: [0, 24.5], accent: "rose", wave: true },
+      { label: "low synth bed", t: [0, 32.6], accent: "blue", wave: true }
+    ];
+
+    const TOOLS = [
+      { id: "image", name: "Generate", sub: "Krea 2 / Ideogram 4", accent: "green", verb: "Generating still", detail: "krea2 turbo q8 · 8 steps" },
+      { id: "cutout", name: "Cutout", sub: "LawDIS HQ", accent: "teal", verb: "Extracting cutout", detail: "remove-bg --hq · micro refine" },
+      { id: "motion", name: "Motion", sub: "HyperFrames", accent: "blue", verb: "Rendering motion", detail: "push-in-deep · focus-query" },
+      { id: "actor", name: "Actor", sub: "Kimodo SOMA", accent: "amber", verb: "Solving actor motion", detail: "rigplay v1.1 · 5s walk" },
+      { id: "voice", name: "Voice", sub: "ult-tts", accent: "rose", verb: "Synthesizing voice", detail: "qwen3-tts · saved profile" },
+      { id: "review", name: "Review", sub: "Marlin-2B", accent: "violet", verb: "Reviewing cut", detail: "scene + event json" }
+    ];
+
+    const AGENTS = [
+      { name: "Director", idle: "idle", work: ["planning cut order", "checking continuity", "locking scene 02"] },
+      { name: "Visual", idle: "idle", work: ["prompting krea 2", "grading plates", "matching palette"] },
+      { name: "Motion", idle: "idle", work: ["fitting kimodo path", "easing parallax", "timing drift"] },
+      { name: "Audio", idle: "idle", work: ["cloning narrator", "ducking synth bed", "aligning words"] },
+      { name: "QA", idle: "idle", work: ["marlin review", "reading contact sheet", "flagging safe-area"] }
+    ];
+
+    const ASSETS = [
+      { id: "a-proof", name: "Proof bar", sub: "HyperFrames caption", icon: "HF", accent: "green", layer: ["text", "green", "Proof bar", "Transcript", "caption overlay", { x: 10, y: 14, w: 80, h: 12 }] },
+      { id: "a-actor", name: "Actor box", sub: "Kimodo SOMA loop", icon: "KM", accent: "amber", layer: ["motion", "amber", "Actor box", "Kimodo walk", "frame props", { x: 8, y: 60, w: 30, h: 26 }] },
+      { id: "a-bg", name: "Server room", sub: "Krea 2 plate", icon: "BG", accent: "blue", layer: ["base", "blue", "Full frame", "Background", "image-video drift", { x: 4, y: 4, w: 92, h: 92 }] },
+      { id: "a-vo", name: "Voice take 03", sub: "ult-tts · timed", icon: "VO", accent: "rose", layer: null },
+      { id: "a-music", name: "Synth bed", sub: "Stable Audio 3", icon: "SA", accent: "violet", layer: null }
+    ];
+
+    /* ================= State ================= */
+    const state = {
+      time: 2.4,
+      playing: false,
+      loop: true,
+      sceneId: "hook",
+      layerSel: { hook: "kimodo", proof: "proofbar", demo: "screen", cta: null },
+      toolSel: "motion",
+      agents: false,
+      safe: true,
+      grid: true,
+      jobs: 0,
+      sceneCounter: 4
+    };
+
+    const duration = () => Math.max(...SCENES.map((s) => s.end));
+    const curScene = () => SCENES.find((s) => s.id === state.sceneId) || SCENES[0];
+    const curLayer = () => {
+      const sc = curScene();
+      return sc.layers.find((l) => l.id === state.layerSel[sc.id]) || null;
+    };
+    const sceneAt = (t) => SCENES.find((s) => t >= s.start && t < s.end) || SCENES[SCENES.length - 1];
+
+    /* ================= Toasts ================= */
+    function toast(msg, accent = "green") {
+      const t = el("div", "toast", `<span class="dot"></span><span>${msg}</span>`);
+      t.style.setProperty("--active", accentVar(accent));
+      $("#toasts").appendChild(t);
+      setTimeout(() => {
+        t.classList.add("leaving");
+        setTimeout(() => t.remove(), 300);
+      }, 3400);
+    }
+
+    /* ================= Job queue (simulated renders) ================= */
+    function runJob(name, detail, secs, accent = "green") {
+      return new Promise((resolve) => {
+        state.jobs += 1;
+        updateJobsPill();
+        $("#queue-empty").hidden = true;
+        const job = el("div", "job",
+          `<span class="dot"></span><span><strong>${name}</strong><span class="tiny">${detail}</span></span>` +
+          `<span class="pill mono job-pct">0%</span><div class="job-bar"></div>`);
+        job.style.setProperty("--active", accentVar(accent));
+        const list = $("#queue-list");
+        list.insertBefore(job, list.firstChild);
+        while (list.querySelectorAll(".job").length > 5) list.querySelector(".job:last-of-type").remove();
+        const bar = job.querySelector(".job-bar");
+        const pct = job.querySelector(".job-pct");
+        const t0 = performance.now();
+        const tick = () => {
+          const p = clamp((performance.now() - t0) / (secs * 1000), 0, 1);
+          bar.style.width = `${(p * 100).toFixed(0)}%`;
+          pct.textContent = `${(p * 100).toFixed(0)}%`;
+          if (p < 1) { requestAnimationFrame(tick); return; }
+          job.dataset.status = "done";
+          pct.textContent = "done";
+          state.jobs -= 1;
+          updateJobsPill();
+          resolve();
+        };
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function updateJobsPill() {
+      const pill = $("#jobs-pill");
+      pill.textContent = `queue ${state.jobs}`;
+      pill.dataset.busy = state.jobs > 0;
+    }
+
+    /* ================= Rail: scenes + assets ================= */
+    function renderScenes() {
+      const list = $("#scene-list");
+      list.innerHTML = "";
+      SCENES.forEach((s, i) => {
+        const btn = el("button", "scene-card" + (s.id === state.sceneId ? " active" : ""));
+        btn.type = "button";
+        btn.style.setProperty("--active", accentVar(s.accent));
+        const status = s.status === "live" ? `<span class="pill green">live</span>`
+          : s.status === "empty" ? `<span class="pill rose">empty</span>`
+          : `<span class="pill">draft</span>`;
+        btn.innerHTML =
+          `<span class="scene-thumb" style="background:${s.art.replace(/"/g, "&quot;")}"></span>` +
+          `<span><strong>${String(i + 1).padStart(2, "0")} ${s.name}</strong>` +
+          `<span class="mono tiny">${fmt(s.start)}–${fmt(s.end)}</span></span>${status}`;
+        btn.title = `Open scene ${i + 1} (${i + 1})`;
+        btn.addEventListener("click", () => { activateScene(s.id); seek(s.start + 0.1); });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderAssets() {
+      const list = $("#asset-list");
+      list.innerHTML = "";
+      ASSETS.forEach((a) => {
+        const row = el("div", "asset");
+        row.style.setProperty("--active", accentVar(a.accent));
+        row.innerHTML =
+          `<span class="asset-icon">${a.icon}</span>` +
+          `<span><strong>${a.name}</strong><span class="tiny">${a.sub}</span></span>`;
+        const add = el("button", "asset-add", "Add");
+        add.type = "button";
+        add.title = a.layer ? "Add as layer to the active scene" : "Drop onto the audio track";
+        add.addEventListener("click", () => addAsset(a));
+        row.appendChild(add);
+        list.appendChild(row);
+      });
+    }
+
+    function addAsset(a) {
+      const sc = curScene();
+      if (!a.layer) {
+        toast(`${a.name} pinned to the audio track`, a.accent);
+        return;
       }
-    };
-
-    const setText = (id, value) => {
-      const node = document.getElementById(id);
-      if (node) node.textContent = value;
-    };
-
-    const setValue = (id, value) => {
-      const node = document.getElementById(id);
-      if (node) node.value = value;
-    };
-
-    function activateScene(sceneId) {
-      const scene = scenes[sceneId];
-      if (!scene) return;
-      document.querySelectorAll("[data-scene]").forEach((node) => {
-        node.classList.toggle("active", node.dataset.scene === sceneId);
-      });
-      setText("scene-chip", scene[0]);
-      setText("scene-name", scene[1]);
-      setText("selected-layer", scene[2]);
-      setText("render-summary", scene[3]);
+      const [kind, accent, template, source, render, box] = a.layer;
+      const id = `${a.id}-${Date.now().toString(36)}`;
+      sc.layers.unshift(mkLayer(id, a.name, a.sub, kind, accent,
+        `${a.name} from asset bin.`, template, source,
+        `${fmt(sc.start)} → ${fmt(sc.end)}`, render, { ...box }));
+      state.layerSel[sc.id] = id;
+      if (sc.status === "empty") sc.status = "draft";
+      renderAll();
+      toast(`${a.name} added to ${sc.name}`, a.accent);
     }
 
-    function activateLayer(layerId) {
-      const layer = layers[layerId];
+    /* ================= Stage ================= */
+    function renderStage() {
+      const sc = curScene();
+      $("#scene-art").style.background = sc.art;
+      $("#hud-scene").textContent = `SCENE ${String(SCENES.indexOf(sc) + 1).padStart(2, "0")}`;
+      const wrap = $("#selections");
+      wrap.innerHTML = "";
+      const selId = state.layerSel[sc.id];
+      sc.layers.forEach((l) => {
+        const box = el("div", "selection" + (l.id === selId ? " active" : ""));
+        box.style.setProperty("--active", accentVar(l.accent));
+        box.dataset.layer = l.id;
+        applyBox(box, l.box);
+        box.innerHTML = `<span class="sel-label">${l.name}</span><span class="sel-handle" data-resize="1"></span>`;
+        box.title = `${l.name} — drag to move, corner to resize`;
+        wrap.appendChild(box);
+      });
+      $("#empty-state").hidden = sc.layers.length > 0;
+      updateCrumbs();
+    }
+
+    function applyBox(node, b) {
+      node.style.left = b.x + "%";
+      node.style.top = b.y + "%";
+      node.style.width = b.w + "%";
+      node.style.height = b.h + "%";
+    }
+
+    function updateCrumbs() {
+      const sc = curScene();
+      const l = curLayer();
+      const idx = String(SCENES.indexOf(sc) + 1).padStart(2, "0");
+      const chip = $("#crumb-scene");
+      chip.textContent = `Scene ${idx}`;
+      chip.className = `pill ${sc.accent}`;
+      $("#crumb-name").textContent = sc.name;
+      const lc = $("#crumb-layer");
+      lc.textContent = l ? l.name : "no layer";
+      lc.className = `pill ${l ? l.accent : ""}`;
+      $("#status-right").textContent = l
+        ? `${sc.name.toLowerCase()} / ${l.name.toLowerCase()} · ${l.render}`
+        : `${sc.name.toLowerCase()} / empty`;
+    }
+
+    /* ================= Direct manipulation (drag + resize) ================= */
+    const drag = { active: null };
+
+    $("#selections").addEventListener("pointerdown", (e) => {
+      const box = e.target.closest(".selection");
+      if (!box) return;
+      const sc = curScene();
+      const layer = sc.layers.find((l) => l.id === box.dataset.layer);
       if (!layer) return;
-      document.querySelectorAll("[data-layer]").forEach((node) => {
-        node.classList.toggle("active", node.dataset.layer === layerId);
-      });
-      document.querySelectorAll("[data-selection]").forEach((node) => {
-        node.classList.toggle("ghost-selection", node.dataset.selection !== layer.selection);
-      });
-      setText("selected-layer", layer.label);
-      setValue("layer-prompt", layer.prompt);
-      setValue("template-field", layer.template);
-      setValue("source-field", layer.source);
-      setValue("timing-field", layer.timing);
-      setValue("render-field", layer.render);
+      if (state.layerSel[sc.id] !== layer.id) { state.layerSel[sc.id] = layer.id; renderAll(); }
+      const liveBox = $(`.selection[data-layer="${layer.id}"]`);
+      const rect = $("#frame").getBoundingClientRect();
+      drag.active = {
+        layer, node: liveBox, rect,
+        mode: e.target.dataset.resize ? "resize" : "move",
+        x0: e.clientX, y0: e.clientY, box0: { ...layer.box }
+      };
+      liveBox.classList.add("dragging");
+      liveBox.setPointerCapture?.(e.pointerId);
+      e.preventDefault();
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!drag.active) return;
+      const d = drag.active;
+      const dx = ((e.clientX - d.x0) / d.rect.width) * 100;
+      const dy = ((e.clientY - d.y0) / d.rect.height) * 100;
+      if (d.mode === "move") {
+        d.layer.box.x = clamp(d.box0.x + dx, 0, 100 - d.layer.box.w);
+        d.layer.box.y = clamp(d.box0.y + dy, 0, 100 - d.layer.box.h);
+      } else {
+        d.layer.box.w = clamp(d.box0.w + dx, 8, 100 - d.layer.box.x);
+        d.layer.box.h = clamp(d.box0.h + dy, 5, 100 - d.layer.box.y);
+      }
+      applyBox(d.node, d.layer.box);
+      updatePositionField();
+    });
+
+    window.addEventListener("pointerup", () => {
+      if (!drag.active) return;
+      drag.active.node.classList.remove("dragging");
+      drag.active = null;
+      flashSaved();
+    });
+
+    function updatePositionField() {
+      const l = curLayer();
+      $("#f-position").value = l
+        ? `x ${l.box.x.toFixed(1)}  y ${l.box.y.toFixed(1)}  w ${l.box.w.toFixed(1)}  h ${l.box.h.toFixed(1)}`
+        : "—";
     }
 
-    document.querySelectorAll(".scene-card, .timeline-block[data-scene]").forEach((node) => {
-      node.addEventListener("click", () => activateScene(node.dataset.scene));
-    });
-
-    document.querySelectorAll(".layer-row").forEach((node) => {
-      node.addEventListener("click", () => activateLayer(node.dataset.layer));
-    });
-
-    document.querySelectorAll(".tool-card").forEach((node) => {
-      node.addEventListener("click", () => {
-        document.querySelectorAll(".tool-card").forEach((card) => card.classList.remove("active"));
-        node.classList.add("active");
+    /* ================= Inspector ================= */
+    function renderLayers() {
+      const sc = curScene();
+      const stack = $("#layer-stack");
+      stack.innerHTML = "";
+      if (!sc.layers.length) {
+        stack.appendChild(el("div", "queue-empty", "No layers yet — generate a background to start."));
+      }
+      sc.layers.forEach((l, i) => {
+        const row = el("button", "layer-row" + (l.id === state.layerSel[sc.id] ? " active" : ""));
+        row.type = "button";
+        row.style.setProperty("--active", accentVar(l.accent));
+        row.innerHTML =
+          `<span class="layer-index">${sc.layers.length - i}</span>` +
+          `<span><strong>${l.name}</strong><span class="tiny">${l.sub}</span></span>` +
+          `<span class="pill ${l.accent}">${l.kind}</span>`;
+        row.addEventListener("click", () => { state.layerSel[sc.id] = l.id; renderAll(); });
+        stack.appendChild(row);
       });
+      updateFields();
+    }
+
+    function updateFields() {
+      const l = curLayer();
+      const on = !!l;
+      ["#f-prompt", "#f-template", "#f-source", "#f-timing"].forEach((s) => { $(s).disabled = !on; });
+      $("#f-prompt").value = on ? l.prompt : "";
+      $("#f-template").value = on ? l.template : "Full frame";
+      $("#f-source").value = on ? l.source : "Background";
+      $("#f-timing").value = on ? l.timing : "";
+      $("#insp-title").textContent = on ? l.name : "No layer";
+      $("#insp-sub").textContent = on ? l.sub : "scene is empty";
+      const st = $("#insp-status");
+      st.textContent = on ? "ready" : "empty";
+      st.className = on ? "pill green" : "pill rose";
+      updatePositionField();
+    }
+
+    function bindFields() {
+      const save = (fn) => (e) => { const l = curLayer(); if (!l) return; fn(l, e.target.value); flashSaved(); };
+      $("#f-prompt").addEventListener("input", save((l, v) => { l.prompt = v; }));
+      $("#f-template").addEventListener("change", save((l, v) => { l.template = v; }));
+      $("#f-source").addEventListener("change", save((l, v) => { l.source = v; }));
+      $("#f-timing").addEventListener("change", save((l, v) => { l.timing = v; }));
+    }
+
+    let savedTimer = null;
+    function flashSaved() {
+      const f = $("#saved-flash");
+      f.classList.add("show");
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(() => f.classList.remove("show"), 1200);
+    }
+
+    function renderTools() {
+      const grid = $("#tool-grid");
+      grid.innerHTML = "";
+      TOOLS.forEach((t) => {
+        const card = el("button", "tool-card" + (t.id === state.toolSel ? " active" : ""));
+        card.type = "button";
+        card.style.setProperty("--active", accentVar(t.accent));
+        card.innerHTML = `<strong>${t.name}</strong><span class="tiny">${t.sub}</span>`;
+        card.title = `${t.verb} (${t.detail})`;
+        card.addEventListener("click", () => runTool(t));
+        grid.appendChild(card);
+      });
+    }
+
+    async function runTool(t) {
+      state.toolSel = t.id;
+      renderTools();
+      const l = curLayer();
+      const target = l ? l.name : curScene().name;
+      await runJob(`${t.verb} · ${target}`, t.detail, 1.4 + Math.random() * 1.2, t.accent);
+      toast(`${t.name} finished on ${target}`, t.accent);
+    }
+
+    /* ================= Timeline ================= */
+    const TRACK_DEFS = () => ([
+      { label: "Scene", sub: "clips", blocks: SCENES.map((s, i) => ({ label: `${String(i + 1).padStart(2, "0")} ${s.name}`, t: [s.start, s.end - 0.25], accent: s.accent, sceneId: s.id })) },
+      { label: "Frame", sub: "overlays", blocks: OVERLAYS },
+      { label: "Motion", sub: "moves", blocks: MOTION },
+      { label: "Text", sub: "words", blocks: CAPTIONS.map((c) => ({ label: c.text, t: c.t, accent: "green" })) },
+      { label: "Audio", sub: "sound", blocks: AUDIO }
+    ]);
+
+    function renderTimeline() {
+      const dur = duration();
+      $("#timeline-length").textContent = `${dur.toFixed(0)}s`;
+      $("#scrub").setAttribute("aria-valuemax", dur.toFixed(0));
+      const ruler = $("#ruler");
+      ruler.innerHTML = "";
+      const ticks = 7;
+      for (let i = 0; i < ticks; i++) ruler.appendChild(el("span", null, fmt((dur / (ticks - 1)) * i)));
+
+      const labels = $("#track-labels");
+      const tracks = $("#tracks");
+      labels.innerHTML = "";
+      tracks.innerHTML = "";
+      const ph = el("div", "playhead");
+      ph.id = "playhead";
+      tracks.appendChild(ph);
+
+      TRACK_DEFS().forEach((def) => {
+        labels.appendChild(el("div", "track-label", `<strong>${def.label}</strong><span>${def.sub}</span>`));
+        const track = el("div", "track");
+        def.blocks.forEach((b) => {
+          const block = el("button", "timeline-block" + (b.wave ? " wave" : ""));
+          block.type = "button";
+          block.style.setProperty("--active", accentVar(b.accent));
+          block.style.left = `${(b.t[0] / dur) * 100}%`;
+          block.style.width = `${(Math.max(0.4, b.t[1] - b.t[0]) / dur) * 100}%`;
+          block.textContent = b.label;
+          block.title = `${b.label} · ${fmt(b.t[0])}–${fmt(b.t[1])}`;
+          if (b.sceneId) block.dataset.sceneId = b.sceneId;
+          block.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (b.sceneId) activateScene(b.sceneId);
+            seek(b.t[0] + 0.05);
+          });
+          track.appendChild(block);
+        });
+        tracks.appendChild(track);
+      });
+
+      tracks.addEventListener("click", (e) => {
+        if (e.target.closest(".timeline-block")) return;
+        const r = tracks.getBoundingClientRect();
+        seek(((e.clientX - r.left) / r.width) * duration());
+      });
+      highlightSceneBlocks();
+    }
+
+    function highlightSceneBlocks() {
+      $$(".timeline-block[data-scene-id]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.sceneId === state.sceneId));
+    }
+
+    /* ================= Agents ================= */
+    let agentTimer = null;
+
+    function renderAgents() {
+      const row = $("#agent-row");
+      row.querySelectorAll(".agent-cell").forEach((c) => c.remove());
+      AGENTS.forEach((a) => {
+        const cell = el("div", "agent-cell",
+          `<span class="dot"></span><span><strong>${a.name}</strong><span class="tiny agent-status">${a.idle}</span></span>`);
+        row.appendChild(cell);
+      });
+      $("#agent-mode").textContent = state.agents ? "agents planning" : "direct mode";
+    }
+
+    function setAgents(on) {
+      state.agents = on;
+      document.body.classList.toggle("agents-on", on);
+      const btn = $("#btn-agents");
+      btn.setAttribute("aria-pressed", on);
+      btn.textContent = on ? "Agents on" : "Agents off";
+      $("#agent-mode").textContent = on ? "agents planning" : "direct mode";
+      clearInterval(agentTimer);
+      const cells = $$(".agent-status");
+      if (on) {
+        let step = 0;
+        const cycle = () => cells.forEach((c, i) => { c.textContent = AGENTS[i].work[(step + i) % AGENTS[i].work.length]; });
+        cycle();
+        agentTimer = setInterval(() => { step += 1; cycle(); }, 1800);
+        runJob("Agent plan · full brief", "gemma-4-12b planner · 26b specialist", 2.2, "violet")
+          .then(() => toast("Agent plan ready — 9 steps, dry-run valid", "violet"));
+      } else {
+        cells.forEach((c, i) => { c.textContent = AGENTS[i].idle; });
+        toast("Back to direct mode");
+      }
+    }
+
+    /* ================= Playback ================= */
+    let rafId = null;
+    let lastTick = null;
+
+    function setPlaying(on) {
+      state.playing = on;
+      const btn = $("#btn-play");
+      btn.dataset.playing = on;
+      btn.innerHTML = on ? "&#10073;&#10073; Pause" : "&#9654; Play";
+      if (on) {
+        lastTick = performance.now();
+        rafId = requestAnimationFrame(tick);
+      } else {
+        cancelAnimationFrame(rafId);
+      }
+    }
+
+    function tick(now) {
+      if (!state.playing) return;
+      const dt = (now - lastTick) / 1000;
+      lastTick = now;
+      let t = state.time + dt;
+      if (t >= duration()) {
+        if (state.loop) { t = 0; }
+        else { seek(duration() - 0.01); setPlaying(false); return; }
+      }
+      seek(t, true);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function seek(t, follow = state.playing) {
+      state.time = clamp(t, 0, duration());
+      const pct = (state.time / duration()) * 100;
+      $("#playhead").style.left = pct + "%";
+      $("#scrub-fill").style.width = pct + "%";
+      $("#scrub-knob").style.left = pct + "%";
+      $("#scrub").setAttribute("aria-valuenow", state.time.toFixed(1));
+      $("#hud-time").textContent = fmt(state.time);
+      $("#time-readout").textContent = `${fmt(state.time)} / ${fmt(duration())}`;
+      updateCaption();
+      const sc = sceneAt(state.time);
+      if (follow && sc.id !== state.sceneId) activateScene(sc.id, false);
+    }
+
+    function updateCaption() {
+      const node = $("#caption-live");
+      const c = CAPTIONS.find((c) => state.time >= c.t[0] && state.time <= c.t[1]);
+      if (!c) { node.innerHTML = ""; return; }
+      const words = c.text.split(" ");
+      const idx = Math.floor(((state.time - c.t[0]) / (c.t[1] - c.t[0])) * words.length);
+      node.innerHTML = words.map((w, i) => (i === clamp(idx, 0, words.length - 1) ? `<b>${w}</b>` : w)).join(" ");
+    }
+
+    /* Scrubber drag */
+    (() => {
+      const scrub = $("#scrub");
+      let active = false;
+      const toTime = (x) => {
+        const r = scrub.getBoundingClientRect();
+        return ((x - r.left) / r.width) * duration();
+      };
+      scrub.addEventListener("pointerdown", (e) => { active = true; scrub.setPointerCapture(e.pointerId); seek(toTime(e.clientX), true); });
+      scrub.addEventListener("pointermove", (e) => { if (active) seek(toTime(e.clientX), true); });
+      scrub.addEventListener("pointerup", () => { active = false; });
+      scrub.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { seek(state.time - 1, true); e.preventDefault(); }
+        if (e.key === "ArrowRight") { seek(state.time + 1, true); e.preventDefault(); }
+      });
+    })();
+
+    /* ================= Scene activation ================= */
+    function activateScene(id, reseek) {
+      if (state.sceneId === id) { highlightSceneBlocks(); return; }
+      state.sceneId = id;
+      const sc = curScene();
+      if (!(sc.id in state.layerSel) || !sc.layers.find((l) => l.id === state.layerSel[sc.id])) {
+        state.layerSel[sc.id] = sc.layers.length ? sc.layers[0].id : null;
+      }
+      renderAll();
+    }
+
+    function renderAll() {
+      renderScenes();
+      renderStage();
+      renderLayers();
+      highlightSceneBlocks();
+    }
+
+    /* ================= Header actions ================= */
+    async function renderSceneFlow() {
+      const btn = $("#btn-render-scene");
+      if (btn.disabled) return;
+      const sc = curScene();
+      btn.disabled = true;
+      btn.textContent = "Rendering…";
+      await runJob(`Assets · ${sc.name}`, "cutouts + stills + voice", 1.1, "teal");
+      await runJob(`Frame · ${sc.name}`, "hyperframes compose", 1.4, "violet");
+      await runJob(`Scene · ${sc.name}`, "hyperframes-motion render", 1.9, sc.accent);
+      btn.disabled = false;
+      btn.textContent = "Render scene";
+      if (sc.status !== "live") { sc.status = "live"; renderScenes(); }
+      toast(`Scene ${String(SCENES.indexOf(sc) + 1).padStart(2, "0")} rendered → outputs/scene_${sc.id}.mp4`, sc.accent);
+    }
+
+    async function renderTimelineFlow() {
+      const btn = $("#btn-render-timeline");
+      if (btn.disabled) return;
+      btn.disabled = true;
+      await runJob("Normalize clips", `${SCENES.length} scenes · 1080×1920/30`, 1.3, "blue");
+      await runJob("Word-timed captions", "parakeet v2 transcript", 1.2, "green");
+      await runJob("Final assembly", "concat + synth bed duck", 1.8, "rose");
+      btn.disabled = false;
+      toast(`Timeline rendered → outputs/final_${duration().toFixed(0)}s.mp4`, "green");
+    }
+
+    function addScene() {
+      state.sceneCounter += 1;
+      const start = duration();
+      const accents = ["blue", "teal", "amber", "violet", "rose"];
+      const sc = {
+        id: `s${state.sceneCounter}`,
+        name: `Scene ${String(state.sceneCounter).padStart(2, "0")}`,
+        start, end: start + 6, status: "empty",
+        accent: accents[state.sceneCounter % accents.length],
+        art: ARTS.extra, layers: []
+      };
+      SCENES.push(sc);
+      state.layerSel[sc.id] = null;
+      $("#format-pill").textContent = `9:16 · ${duration().toFixed(0)}s · 30fps`;
+      renderTimeline();
+      activateScene(sc.id);
+      seek(start + 0.1);
+      toast(`${sc.name} added — ${fmt(start)}–${fmt(sc.end)}`, sc.accent);
+    }
+
+    async function generateBackgroundForEmpty() {
+      const sc = curScene();
+      await runJob(`Generating still · ${sc.name}`, "krea2 turbo q8 · full frame", 1.6, "green");
+      sc.layers.push(mkLayer("bg", "Background", "Krea 2 plate", "base", "blue",
+        "Generated background plate.", "Full frame", "Background",
+        `${fmt(sc.start)} → ${fmt(sc.end)}`, "image-video drift", { x: 4, y: 4, w: 92, h: 92 }));
+      sc.status = "draft";
+      state.layerSel[sc.id] = "bg";
+      renderAll();
+      toast(`Background generated for ${sc.name}`, "green");
+    }
+
+    /* ================= Command palette ================= */
+    const palette = { open: false, sel: 0, items: [] };
+
+    function buildCommands() {
+      const cmds = [];
+      SCENES.forEach((s, i) => cmds.push({ label: `Go to scene ${String(i + 1).padStart(2, "0")} — ${s.name}`, hint: `${i + 1}`, run: () => { activateScene(s.id); seek(s.start + 0.1); } }));
+      curScene().layers.forEach((l) => cmds.push({ label: `Select layer — ${l.name}`, hint: "layer", run: () => { state.layerSel[state.sceneId] = l.id; renderAll(); } }));
+      TOOLS.forEach((t) => cmds.push({ label: `Run ${t.name} — ${t.sub}`, hint: "tool", run: () => runTool(t) }));
+      cmds.push(
+        { label: state.playing ? "Pause preview" : "Play preview", hint: "Space", run: () => setPlaying(!state.playing) },
+        { label: "Render scene", hint: "R", run: renderSceneFlow },
+        { label: "Render timeline", hint: "", run: renderTimelineFlow },
+        { label: state.agents ? "Turn agents off" : "Turn agents on", hint: "A", run: () => setAgents(!state.agents) },
+        { label: "Add scene", hint: "", run: addScene },
+        { label: "Toggle safe margins", hint: "S", run: toggleSafe },
+        { label: "Toggle stage grid", hint: "G", run: toggleGrid },
+        { label: "Keyboard shortcuts", hint: "?", run: () => showKeys(true) }
+      );
+      return cmds;
+    }
+
+    function openPalette() {
+      palette.open = true;
+      palette.sel = 0;
+      $("#palette-overlay").hidden = false;
+      const input = $("#palette-input");
+      input.value = "";
+      filterPalette("");
+      input.focus();
+    }
+
+    function closePalette() {
+      palette.open = false;
+      $("#palette-overlay").hidden = true;
+    }
+
+    function filterPalette(q) {
+      const list = $("#palette-list");
+      const all = buildCommands();
+      palette.items = q
+        ? all.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()))
+        : all;
+      palette.sel = clamp(palette.sel, 0, Math.max(0, palette.items.length - 1));
+      list.innerHTML = "";
+      if (!palette.items.length) {
+        list.appendChild(el("div", "palette-empty", "No matching commands"));
+        return;
+      }
+      palette.items.forEach((c, i) => {
+        const item = el("button", "palette-item" + (i === palette.sel ? " sel" : ""));
+        item.type = "button";
+        item.innerHTML = `<span>${c.label}</span><span class="tiny">${c.hint || ""}</span>`;
+        item.addEventListener("click", () => { closePalette(); c.run(); });
+        list.appendChild(item);
+      });
+      list.querySelector(".sel")?.scrollIntoView({ block: "nearest" });
+    }
+
+    $("#palette-input").addEventListener("input", (e) => { palette.sel = 0; filterPalette(e.target.value); });
+    $("#palette-input").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { palette.sel += 1; filterPalette(e.target.value); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { palette.sel -= 1; filterPalette(e.target.value); e.preventDefault(); }
+      else if (e.key === "Enter") { const c = palette.items[palette.sel]; if (c) { closePalette(); c.run(); } }
+      else if (e.key === "Escape") closePalette();
     });
+    $("#palette-overlay").addEventListener("click", (e) => { if (e.target.id === "palette-overlay") closePalette(); });
+
+    /* ================= Toggles + shortcuts sheet ================= */
+    function toggleSafe() {
+      state.safe = !state.safe;
+      $("#safe-line").style.opacity = state.safe ? 1 : 0;
+      $("#btn-safe").setAttribute("aria-pressed", state.safe);
+    }
+
+    function toggleGrid() {
+      state.grid = !state.grid;
+      $("#stage").classList.toggle("grid-on", state.grid);
+      $("#btn-grid").setAttribute("aria-pressed", state.grid);
+    }
+
+    function showKeys(on) {
+      $("#keys-overlay").hidden = !on;
+      $("#btn-keys").setAttribute("aria-pressed", on);
+    }
+
+    $("#keys-overlay").addEventListener("click", (e) => { if (e.target.id === "keys-overlay") showKeys(false); });
+
+    /* ================= Global keyboard ================= */
+    window.addEventListener("keydown", (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); palette.open ? closePalette() : openPalette(); return; }
+      if (e.key === "Escape") { closePalette(); showKeys(false); return; }
+      if (typing || palette.open) return;
+      const dur = duration();
+      switch (e.key) {
+        case " ": e.preventDefault(); setPlaying(!state.playing); break;
+        case "ArrowLeft": seek(state.time - (e.shiftKey ? 5 : 1), true); break;
+        case "ArrowRight": seek(state.time + (e.shiftKey ? 5 : 1), true); break;
+        case "?": showKeys($("#keys-overlay").hidden); break;
+        case "a": case "A": setAgents(!state.agents); break;
+        case "s": case "S": toggleSafe(); break;
+        case "g": case "G": toggleGrid(); break;
+        case "l": case "L": state.loop = !state.loop; $("#btn-loop").setAttribute("aria-pressed", state.loop); toast(state.loop ? "Loop on" : "Loop off"); break;
+        case "r": case "R": renderSceneFlow(); break;
+        default:
+          if (/^[1-9]$/.test(e.key)) {
+            const sc = SCENES[+e.key - 1];
+            if (sc) { activateScene(sc.id); seek(sc.start + 0.1); }
+          }
+      }
+    });
+
+    /* ================= Wire static controls ================= */
+    $("#btn-play").addEventListener("click", () => setPlaying(!state.playing));
+    $("#btn-loop").addEventListener("click", () => { state.loop = !state.loop; $("#btn-loop").setAttribute("aria-pressed", state.loop); toast(state.loop ? "Loop on" : "Loop off"); });
+    $("#btn-render-scene").addEventListener("click", renderSceneFlow);
+    $("#btn-render-timeline").addEventListener("click", renderTimelineFlow);
+    $("#btn-agents").addEventListener("click", () => setAgents(!state.agents));
+    $("#btn-palette").addEventListener("click", openPalette);
+    $("#btn-add-scene").addEventListener("click", addScene);
+    $("#btn-safe").addEventListener("click", toggleSafe);
+    $("#btn-grid").addEventListener("click", toggleGrid);
+    $("#btn-keys").addEventListener("click", () => showKeys($("#keys-overlay").hidden));
+    $("#btn-empty-generate").addEventListener("click", generateBackgroundForEmpty);
+    $("#jobs-pill").addEventListener("click", () => toast(state.jobs ? `${state.jobs} job(s) running` : "Queue is idle"));
+    $("#brief-input").addEventListener("change", (e) => toast(`Brief updated — "${e.target.value.slice(0, 40)}"`));
+    $("#hint-close").addEventListener("click", () => { $("#hint").hidden = true; });
+
+    const switchTab = (scenes) => {
+      $("#tab-scenes").setAttribute("aria-selected", scenes);
+      $("#tab-assets").setAttribute("aria-selected", !scenes);
+      $("#scene-list").hidden = !scenes;
+      $("#asset-list").hidden = scenes;
+    };
+    $("#tab-scenes").addEventListener("click", () => switchTab(true));
+    $("#tab-assets").addEventListener("click", () => switchTab(false));
+
+    /* ================= Init ================= */
+    renderAssets();
+    renderTools();
+    renderTimeline();
+    renderAgents();
+    renderAll();
+    bindFields();
+    seek(2.4, false);
+    setTimeout(() => { $("#hint").hidden = false; }, 700);
+    setTimeout(() => { $("#hint").hidden = true; }, 12000);
   </script>
 </body>
 </html>
