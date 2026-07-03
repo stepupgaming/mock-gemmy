@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemmy Studio Video Workspace Mockup</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090d;
+      --panel: #10141b;
+      --panel-2: #151a22;
+      --panel-3: #1b222c;
+      --line: #2e3948;
+      --line-soft: #222b37;
+      --text: #eef5f7;
+      --muted: #a7b2bf;
+      --faint: #687483;
+      --green: #26d493;
+      --teal: #23c7bc;
+      --blue: #5f93ff;
+      --amber: #f3bd4f;
+      --rose: #ee708e;
+      --violet: #a879ff;
+      --ink: #05070b;
+      font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        linear-gradient(110deg, rgba(38, 212, 147, 0.075), transparent 28%),
+        linear-gradient(155deg, transparent 42%, rgba(238, 112, 142, 0.075)),
+        var(--bg);
+      color: var(--text);
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      min-height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #171d25;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    button:hover,
+    .scene-card.active,
+    .layer-row.active,
+    .tool-card.active,
+    .timeline-block.active {
+      border-color: var(--active, var(--green));
+      background: color-mix(in srgb, var(--active, var(--green)) 12%, #0c1118);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #070a10;
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea {
+      min-height: 58px;
+      resize: vertical;
+    }
+
+    .mono {
+      font-family: "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+      letter-spacing: 0;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: auto minmax(260px, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(14, 18, 24, 0.97);
+      position: sticky;
+      top: 0;
+      z-index: 8;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: #165af2;
+      font-weight: 900;
+    }
+
+    strong,
+    b {
+      font-weight: 850;
+    }
+
+    .brand strong,
+    .panel-title strong,
+    .scene-card strong,
+    .asset strong,
+    .layer-row strong,
+    .tool-card strong,
+    .agent-cell strong,
+    .track-label strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .brand span,
+    .panel-title span,
+    .scene-card span,
+    .asset span,
+    .layer-row span,
+    .tool-card span,
+    .agent-cell span,
+    .track-label span,
+    .tiny {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .brief-bar {
+      height: 42px;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 0 11px;
+      border: 1px solid #344154;
+      border-radius: 8px;
+      background: #080c13;
+    }
+
+    .brief-bar input {
+      height: 30px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .primary {
+      min-width: 112px;
+      border-color: #1ec58e;
+      background: #0fa56f;
+      font-weight: 850;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 24px;
+      padding: 0 8px;
+      border: 1px solid #2f3b4a;
+      border-radius: 999px;
+      background: #0a0f16;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.green {
+      border-color: rgba(38, 212, 147, 0.4);
+      color: #a1f8d4;
+    }
+
+    .pill.amber {
+      border-color: rgba(243, 189, 79, 0.45);
+      color: #ffda8b;
+    }
+
+    .pill.violet {
+      border-color: rgba(168, 121, 255, 0.45);
+      color: #d9c9ff;
+    }
+
+    .main {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      grid-template-rows: minmax(640px, 1fr) auto;
+      gap: 14px;
+      padding: 14px;
+    }
+
+    .panel,
+    .viewer,
+    .inspector,
+    .timeline {
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      background: rgba(16, 20, 27, 0.94);
+      overflow: hidden;
+    }
+
+    .panel {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+
+    .panel-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .scene-list {
+      display: grid;
+      gap: 8px;
+      padding: 10px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .scene-card {
+      --active: var(--green);
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr) auto;
+      gap: 9px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid #263140;
+      border-radius: 8px;
+      background: #0c1118;
+      text-align: left;
+    }
+
+    .scene-card[data-scene="proof"] {
+      --active: var(--amber);
+    }
+
+    .scene-card[data-scene="demo"] {
+      --active: var(--violet);
+    }
+
+    .scene-card[data-scene="cta"] {
+      --active: var(--rose);
+    }
+
+    .scene-thumb {
+      width: 42px;
+      height: 58px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 70% 42%, rgba(243, 189, 79, 0.55), transparent 24%),
+        linear-gradient(155deg, rgba(35, 199, 188, 0.34), rgba(10, 14, 20, 0.95));
+    }
+
+    .scene-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 7px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px 999px 8px 8px;
+      opacity: 0.55;
+    }
+
+    .asset-bin {
+      min-height: 0;
+      overflow: auto;
+      padding: 10px;
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .asset {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid #283443;
+      border-radius: 8px;
+      background: #0b1017;
+    }
+
+    .asset-icon {
+      width: 48px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: linear-gradient(135deg, rgba(38, 212, 147, 0.26), rgba(95, 147, 255, 0.18));
+      color: #c8fff0;
+      font-weight: 900;
+    }
+
+    .viewer {
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+
+    .viewer-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .scene-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .viewer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      padding: 0;
+      font-weight: 900;
+    }
+
+    .stage {
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background:
+        linear-gradient(rgba(180, 205, 220, 0.052) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 205, 220, 0.052) 1px, transparent 1px),
+        radial-gradient(circle at 58% 36%, rgba(95, 147, 255, 0.12), transparent 34%),
+        #080e15;
+      background-size: 30px 30px, 30px 30px, auto, auto;
+    }
+
+    .program-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      width: min(48vh, 420px);
+      max-width: 100%;
+      min-width: min(320px, 88vw);
+      border: 1px solid #39475a;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #05080c;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+    }
+
+    .program-frame img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      opacity: 0.82;
+    }
+
+    .safe-line {
+      position: absolute;
+      pointer-events: none;
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      inset: 5.5% 6%;
+      border-radius: 4px;
+    }
+
+    .frame-chip {
+      position: absolute;
+      left: 5.5%;
+      top: 2.8%;
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: rgba(5, 7, 11, 0.62);
+      border: 1px solid rgba(243, 189, 79, 0.44);
+      color: #ffd37b;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+    }
+
+    .selection {
+      position: absolute;
+      border: 2px solid var(--green);
+      border-radius: 7px;
+      box-shadow: 0 0 0 1px rgba(5, 7, 11, 0.72), 0 0 26px rgba(38, 212, 147, 0.28);
+      pointer-events: none;
+    }
+
+    .selection::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 0;
+      top: -26px;
+      max-width: 100%;
+      padding: 4px 7px;
+      border-radius: 5px 5px 0 0;
+      background: var(--green);
+      color: #04100c;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .selection::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      bottom: -5px;
+      width: 10px;
+      height: 10px;
+      border: 2px solid #05080c;
+      border-radius: 3px;
+      background: var(--green);
+    }
+
+    .select-kimodo {
+      left: 5.5%;
+      bottom: 4.5%;
+      width: 31.5%;
+      height: 22%;
+      border-color: var(--amber);
+      --green: var(--amber);
+    }
+
+    .select-caption {
+      left: 34%;
+      bottom: 17.6%;
+      width: 61%;
+      height: 9.4%;
+      border-color: var(--green);
+    }
+
+    .select-product {
+      left: 43%;
+      top: 29%;
+      width: 41%;
+      height: 34%;
+      border-color: var(--violet);
+      --green: var(--violet);
+    }
+
+    .select-background {
+      inset: 6% 5.5%;
+      border-color: var(--blue);
+      --green: var(--blue);
+    }
+
+    .ghost-selection {
+      opacity: 0;
+    }
+
+    .playhead-hud {
+      position: absolute;
+      right: 5.5%;
+      top: 3%;
+      display: flex;
+      gap: 6px;
+    }
+
+    .transport {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-top: 1px solid var(--line-soft);
+      background: rgba(12, 16, 22, 0.97);
+    }
+
+    .scrub {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #222b36;
+    }
+
+    .scrub div {
+      width: 23%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--green), var(--amber));
+    }
+
+    .inspector {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 0;
+      min-height: 0;
+    }
+
+    .layer-panel,
+    .tool-panel {
+      min-height: 0;
+      padding: 12px;
+      overflow: auto;
+    }
+
+    .tool-panel {
+      border-left: 1px solid var(--line-soft);
+      background: rgba(12, 16, 22, 0.72);
+    }
+
+    .layer-stack,
+    .tool-grid,
+    .render-plan {
+      display: grid;
+      gap: 8px;
+    }
+
+    .layer-row {
+      --active: var(--green);
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 9px;
+      padding: 9px;
+      border: 1px solid #2b3544;
+      border-radius: 8px;
+      background: #0b1017;
+      text-align: left;
+    }
+
+    .layer-row[data-layer="kimodo"] {
+      --active: var(--amber);
+    }
+
+    .layer-row[data-layer="product"] {
+      --active: var(--violet);
+    }
+
+    .layer-row[data-layer="background"] {
+      --active: var(--blue);
+    }
+
+    .layer-index {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: #222b36;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .tool-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .tool-card {
+      --active: var(--green);
+      min-height: 64px;
+      padding: 10px;
+      border: 1px solid #2b3544;
+      border-radius: 8px;
+      background: #0b1017;
+      text-align: left;
+    }
+
+    .tool-card[data-tool="kimodo"] {
+      --active: var(--amber);
+    }
+
+    .tool-card[data-tool="hyperframes"] {
+      --active: var(--violet);
+    }
+
+    .tool-card[data-tool="lawdis"] {
+      --active: var(--teal);
+    }
+
+    .tool-card[data-tool="tts"] {
+      --active: var(--rose);
+    }
+
+    .render-card {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid #2a3441;
+      border-radius: 8px;
+      background: #0b1017;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 15px rgba(38, 212, 147, 0.4);
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+    }
+
+    .field input,
+    .field select {
+      height: 32px;
+      padding: 0 8px;
+    }
+
+    .field.wide {
+      grid-column: 1 / -1;
+    }
+
+    .timeline {
+      margin: 0 14px 14px;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .timeline-head {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .time-ruler {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      color: var(--faint);
+      font-size: 10px;
+    }
+
+    .timeline-body {
+      display: grid;
+      grid-template-columns: 130px minmax(0, 1fr);
+      min-height: 190px;
+      overflow: hidden;
+    }
+
+    .track-labels {
+      display: grid;
+      grid-template-rows: repeat(5, 36px);
+      border-right: 1px solid var(--line-soft);
+      background: rgba(10, 14, 20, 0.72);
+    }
+
+    .track-label {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .tracks {
+      position: relative;
+      display: grid;
+      grid-template-rows: repeat(5, 36px);
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        #090e15;
+      background-size: calc(100% / 6) 100%;
+      overflow-x: auto;
+    }
+
+    .track {
+      position: relative;
+      border-bottom: 1px solid var(--line-soft);
+      min-width: 680px;
+    }
+
+    .timeline-block {
+      --active: var(--green);
+      position: absolute;
+      top: 5px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 8px;
+      border: 1px solid color-mix(in srgb, var(--active) 45%, #253140);
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--active) 13%, #0b1017);
+      color: var(--text);
+      font-size: 10px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 23%;
+      width: 2px;
+      background: var(--green);
+      box-shadow: 0 0 18px rgba(38, 212, 147, 0.55);
+      z-index: 2;
+    }
+
+    .playhead::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      background: var(--green);
+    }
+
+    .agent-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .agent-cell {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-right: 1px solid var(--line-soft);
+      background: rgba(16, 20, 27, 0.82);
+    }
+
+    .agent-cell:last-child {
+      border-right: 0;
+    }
+
+    @media (min-width: 1220px) {
+      .main {
+        grid-template-columns: 260px minmax(0, 1fr) 370px;
+        grid-template-rows: minmax(660px, 1fr);
+      }
+
+      .inspector {
+        grid-column: auto;
+      }
+
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+      }
+    }
+
+    @media (max-width: 880px) {
+      .topbar,
+      .main,
+      .timeline-head,
+      .timeline-body {
+        grid-template-columns: 1fr;
+      }
+
+      .main {
+        grid-template-rows: auto minmax(620px, 1fr) auto;
+      }
+
+      .panel {
+        min-height: 560px;
+      }
+
+      .brief-bar,
+      .transport,
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-panel {
+        border-left: 0;
+        border-top: 1px solid var(--line-soft);
+      }
+
+      .track-labels {
+        display: none;
+      }
+
+      .agent-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">G</div>
+        <div>
+          <strong>Gemmy Studio</strong>
+          <span>Video</span>
+        </div>
+      </div>
+      <div class="brief-bar">
+        <span class="pill green">Shortform</span>
+        <input value="Hidden compute explainer" aria-label="Project brief" />
+        <span class="tiny mono">9:16 / 34s</span>
+      </div>
+      <div class="actions">
+        <span class="pill">direct</span>
+        <span class="pill amber">agents off</span>
+        <button class="primary" type="button">Render Scene</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside class="panel">
+        <div class="panel-title">
+          <div>
+            <strong>Scenes</strong>
+            <span>4 cuts</span>
+          </div>
+          <button class="icon-btn" type="button">+</button>
+        </div>
+
+        <div class="scene-list">
+          <button class="scene-card active" type="button" data-scene="hook">
+            <span class="scene-thumb"></span>
+            <span><strong>01 Hook</strong><span>0:00-0:07</span></span>
+            <span class="pill green">live</span>
+          </button>
+          <button class="scene-card" type="button" data-scene="proof">
+            <span class="scene-thumb"></span>
+            <span><strong>02 Proof</strong><span>0:07-0:15</span></span>
+            <span class="tiny">draft</span>
+          </button>
+          <button class="scene-card" type="button" data-scene="demo">
+            <span class="scene-thumb"></span>
+            <span><strong>03 Demo</strong><span>0:15-0:27</span></span>
+            <span class="tiny">draft</span>
+          </button>
+          <button class="scene-card" type="button" data-scene="cta">
+            <span class="scene-thumb"></span>
+            <span><strong>04 CTA</strong><span>0:27-0:34</span></span>
+            <span class="tiny">empty</span>
+          </button>
+        </div>
+
+        <div class="asset-bin">
+          <div class="panel-title" style="padding: 0 0 8px; border: 0">
+            <div><strong>Frames</strong><span>reusable</span></div>
+          </div>
+          <div class="asset">
+            <span class="asset-icon">HF</span>
+            <span><strong>Proof bar</strong><span>caption</span></span>
+            <span class="pill violet">HF</span>
+          </div>
+          <div class="asset">
+            <span class="asset-icon">KM</span>
+            <span><strong>Actor box</strong><span>Kimodo</span></span>
+            <span class="pill amber">layer</span>
+          </div>
+          <div class="asset">
+            <span class="asset-icon">BG</span>
+            <span><strong>Server room</strong><span>background</span></span>
+            <span class="tiny">image</span>
+          </div>
+          <div class="asset">
+            <span class="asset-icon">VO</span>
+            <span><strong>Voice</strong><span>timed</span></span>
+            <span class="tiny">audio</span>
+          </div>
+        </div>
+      </aside>
+
+      <section class="viewer">
+        <div class="viewer-head">
+          <div class="scene-meta">
+            <span class="pill green" id="scene-chip">Scene 01</span>
+            <span class="pill" id="scene-name">Hidden Compute</span>
+            <span class="pill amber"><b id="selected-layer">Actor box</b></span>
+          </div>
+          <div class="viewer-actions">
+            <button class="icon-btn" type="button">B</button>
+            <button class="icon-btn" type="button">S</button>
+            <button type="button">Preview</button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="program-frame">
+            <img src="reference-hidden-compute.png" alt="" />
+            <div class="safe-line"></div>
+            <div class="frame-chip">FRAME</div>
+            <div class="playhead-hud">
+              <span class="pill green">0:05.1</span>
+              <span class="pill">1080x1920</span>
+            </div>
+            <div class="selection select-kimodo" data-selection="kimodo" data-label="Actor box"></div>
+            <div class="selection select-caption ghost-selection" data-selection="caption" data-label="Caption bar"></div>
+            <div class="selection select-product ghost-selection" data-selection="product" data-label="Compute"></div>
+            <div class="selection select-background ghost-selection" data-selection="background" data-label="Background"></div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button type="button">Play</button>
+          <div class="scrub"><div></div></div>
+          <span class="tiny mono">scene -> timeline</span>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="panel-title">
+          <div>
+            <strong>Layer</strong>
+            <span>current selection</span>
+          </div>
+          <span class="pill green">ready</span>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="layer-panel">
+            <div class="layer-stack">
+              <button class="layer-row" type="button" data-layer="background">
+                <span class="layer-index">1</span>
+                <span><strong>Background</strong><span>Krea drift</span></span>
+                <span class="pill">base</span>
+              </button>
+              <button class="layer-row" type="button" data-layer="product">
+                <span class="layer-index">2</span>
+                <span><strong>Compute asset</strong><span>cutout</span></span>
+                <span class="pill violet">asset</span>
+              </button>
+              <button class="layer-row active" type="button" data-layer="kimodo">
+                <span class="layer-index">3</span>
+                <span><strong>Actor box</strong><span>SOMA</span></span>
+                <span class="pill amber">motion</span>
+              </button>
+              <button class="layer-row" type="button" data-layer="caption">
+                <span class="layer-index">4</span>
+                <span><strong>Caption bar</strong><span>words</span></span>
+                <span class="pill green">text</span>
+              </button>
+            </div>
+
+            <div class="field-grid">
+              <label class="field wide">
+                <span class="tiny">Note</span>
+                <textarea id="layer-prompt">Yellow SOMA actor, boxed lower left, subtle glow.</textarea>
+              </label>
+              <label class="field">
+                <span class="tiny">Frame template</span>
+                <select id="template-field">
+                  <option>Actor box</option>
+                  <option>Caption bar</option>
+                  <option>Product card</option>
+                  <option>Full frame</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="tiny">Source</span>
+                <select id="source-field">
+                  <option>Kimodo walk</option>
+                  <option>Transcript</option>
+                  <option>Background</option>
+                  <option>Cutout</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="tiny">Timing</span>
+                <input id="timing-field" value="0:00.8 -> 0:07.0" />
+              </label>
+              <label class="field">
+                <span class="tiny">Render</span>
+                <input id="render-field" value="Frame props" />
+              </label>
+            </div>
+          </div>
+
+          <div class="tool-panel">
+            <div class="panel-title" style="padding: 0 0 10px; border: 0">
+              <div><strong>Actions</strong><span>on layer</span></div>
+            </div>
+            <div class="tool-grid">
+              <button class="tool-card" type="button" data-tool="image">
+                <strong>Generate</strong>
+                <span>Krea / Ideogram</span>
+              </button>
+              <button class="tool-card" type="button" data-tool="lawdis">
+                <strong>Cutout</strong>
+                <span>LawDIS</span>
+              </button>
+              <button class="tool-card active" type="button" data-tool="kimodo">
+                <strong>Motion</strong>
+                <span>Kimodo</span>
+              </button>
+              <button class="tool-card" type="button" data-tool="hyperframes">
+                <strong>Frame</strong>
+                <span>HyperFrames</span>
+              </button>
+              <button class="tool-card" type="button" data-tool="tts">
+                <strong>Voice</strong>
+                <span>TTS</span>
+              </button>
+              <button class="tool-card" type="button" data-tool="agent">
+                <strong>Agent</strong>
+                <span>optional</span>
+              </button>
+            </div>
+
+            <div class="panel-title" style="padding: 14px 0 10px; border: 0">
+              <div><strong>Render</strong><span id="render-summary">Direct scene</span></div>
+            </div>
+            <div class="render-plan">
+              <div class="render-card"><span class="dot"></span><span><strong>Assets</strong></span><span class="tiny">ready</span></div>
+              <div class="render-card"><span class="dot"></span><span><strong>Frame</strong></span><span class="tiny">ready</span></div>
+              <div class="render-card"><span class="dot"></span><span><strong>Scene</strong></span><span class="tiny">queued</span></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <section class="timeline">
+      <div class="timeline-head">
+        <div>
+          <strong>Timeline</strong>
+          <span class="tiny">34s</span>
+        </div>
+        <div class="time-ruler">
+          <span>0:00</span>
+          <span>0:06</span>
+          <span>0:12</span>
+          <span>0:18</span>
+          <span>0:24</span>
+          <span>0:30</span>
+        </div>
+        <button class="primary" type="button">Render Timeline</button>
+      </div>
+
+      <div class="timeline-body">
+        <div class="track-labels">
+          <div class="track-label"><strong>Scene</strong><span>clips</span></div>
+          <div class="track-label"><strong>Frame</strong><span>overlays</span></div>
+          <div class="track-label"><strong>Motion</strong><span>moves</span></div>
+          <div class="track-label"><strong>Text</strong><span>words</span></div>
+          <div class="track-label"><strong>Audio</strong><span>sound</span></div>
+        </div>
+        <div class="tracks">
+          <div class="playhead"></div>
+          <div class="track">
+            <button class="timeline-block active" style="left: 0%; width: 22%; --active: var(--green)" data-scene="hook">01 Hook</button>
+            <button class="timeline-block" style="left: 23%; width: 23%; --active: var(--amber)" data-scene="proof">02 Proof</button>
+            <button class="timeline-block" style="left: 47%; width: 30%; --active: var(--violet)" data-scene="demo">03 Demo</button>
+            <button class="timeline-block" style="left: 78%; width: 18%; --active: var(--rose)" data-scene="cta">04 CTA</button>
+          </div>
+          <div class="track">
+            <span class="timeline-block" style="left: 4%; width: 18%; --active: var(--green)">proof bar</span>
+            <span class="timeline-block" style="left: 10%; width: 12%; --active: var(--amber)">actor box</span>
+            <span class="timeline-block" style="left: 49%; width: 18%; --active: var(--violet)">product card</span>
+          </div>
+          <div class="track">
+            <span class="timeline-block" style="left: 8%; width: 14%; --active: var(--amber)">kimodo walk</span>
+            <span class="timeline-block" style="left: 27%; width: 16%; --active: var(--teal)">layer-scene parallax</span>
+            <span class="timeline-block" style="left: 51%; width: 20%; --active: var(--blue)">image-video drift</span>
+          </div>
+          <div class="track">
+            <span class="timeline-block" style="left: 4%; width: 17%; --active: var(--green)">one prompt is not...</span>
+            <span class="timeline-block" style="left: 25%; width: 20%; --active: var(--green)">proof line 2</span>
+            <span class="timeline-block" style="left: 52%; width: 21%; --active: var(--green)">reveal caption</span>
+          </div>
+          <div class="track">
+            <span class="timeline-block" style="left: 0%; width: 72%; --active: var(--rose)">voiceover take 03</span>
+            <span class="timeline-block" style="left: 0%; width: 96%; --active: var(--blue)">low synth bed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-cell"><strong>Director</strong><span>idle</span></div>
+        <div class="agent-cell"><strong>Visual</strong><span>idle</span></div>
+        <div class="agent-cell"><strong>Motion</strong><span>idle</span></div>
+        <div class="agent-cell"><strong>Audio</strong><span>idle</span></div>
+        <div class="agent-cell"><strong>QA</strong><span>idle</span></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const scenes = {
+      hook: ["Scene 01", "Hook", "Actor box", "Direct scene"],
+      proof: ["Scene 02", "Proof", "Caption bar", "Layered scene"],
+      demo: ["Scene 03", "Demo", "Compute asset", "Motion scene"],
+      cta: ["Scene 04", "CTA", "Background", "Timeline render"]
+    };
+
+    const layers = {
+      background: {
+        label: "Background",
+        selection: "background",
+        prompt: "Server room plate with slow drift.",
+        template: "Full frame",
+        source: "Background",
+        timing: "0:00.0 -> 0:07.0",
+        render: "image-video drift"
+      },
+      product: {
+        label: "Compute asset",
+        selection: "product",
+        prompt: "Glass compute cutout, held center-right.",
+        template: "Product card",
+        source: "Cutout",
+        timing: "0:01.4 -> 0:07.0",
+        render: "product layer"
+      },
+      kimodo: {
+        label: "Actor box",
+        selection: "kimodo",
+        prompt: "Yellow SOMA actor, boxed lower left, subtle glow.",
+        template: "Actor box",
+        source: "Kimodo walk",
+        timing: "0:00.8 -> 0:07.0",
+        render: "frame props"
+      },
+      caption: {
+        label: "Caption bar",
+        selection: "caption",
+        prompt: "Bold caption bar, word-timed.",
+        template: "Caption bar",
+        source: "Transcript",
+        timing: "0:02.8 -> 0:06.8",
+        render: "caption overlay"
+      }
+    };
+
+    const setText = (id, value) => {
+      const node = document.getElementById(id);
+      if (node) node.textContent = value;
+    };
+
+    const setValue = (id, value) => {
+      const node = document.getElementById(id);
+      if (node) node.value = value;
+    };
+
+    function activateScene(sceneId) {
+      const scene = scenes[sceneId];
+      if (!scene) return;
+      document.querySelectorAll("[data-scene]").forEach((node) => {
+        node.classList.toggle("active", node.dataset.scene === sceneId);
+      });
+      setText("scene-chip", scene[0]);
+      setText("scene-name", scene[1]);
+      setText("selected-layer", scene[2]);
+      setText("render-summary", scene[3]);
+    }
+
+    function activateLayer(layerId) {
+      const layer = layers[layerId];
+      if (!layer) return;
+      document.querySelectorAll("[data-layer]").forEach((node) => {
+        node.classList.toggle("active", node.dataset.layer === layerId);
+      });
+      document.querySelectorAll("[data-selection]").forEach((node) => {
+        node.classList.toggle("ghost-selection", node.dataset.selection !== layer.selection);
+      });
+      setText("selected-layer", layer.label);
+      setValue("layer-prompt", layer.prompt);
+      setValue("template-field", layer.template);
+      setValue("source-field", layer.source);
+      setValue("timing-field", layer.timing);
+      setValue("render-field", layer.render);
+    }
+
+    document.querySelectorAll(".scene-card, .timeline-block[data-scene]").forEach((node) => {
+      node.addEventListener("click", () => activateScene(node.dataset.scene));
+    });
+
+    document.querySelectorAll(".layer-row").forEach((node) => {
+      node.addEventListener("click", () => activateLayer(node.dataset.layer));
+    });
+
+    document.querySelectorAll(".tool-card").forEach((node) => {
+      node.addEventListener("click", () => {
+        document.querySelectorAll(".tool-card").forEach((card) => card.classList.remove("active"));
+        node.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
